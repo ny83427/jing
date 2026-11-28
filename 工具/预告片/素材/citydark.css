@@ -1,0 +1,29 @@
+.map{display:block;font-family:"Noto Serif CJK SC",serif}
+.map text{paint-order:stroke;stroke-linejoin:round}
+.city .cfield{fill:#0d0c0a}
+.city .cwall{fill:#15130f;stroke:#5a4c38;stroke-width:3}
+.city .cward{fill:#221e18}
+.city .cward.st{fill:#2c241c}
+.city .cward.yn{fill:#3a2a1c}
+.city .cmarket{fill:#2e2618}
+.city .cpalace{fill:#1c1915;stroke:#4a3f30;stroke-width:1}
+.city .cimp{fill:#1a1714}
+.city .cwater{fill:#13202a;stroke:#2c4050}
+.city .cw{fill:#7a6e5c;stroke:#221e18;stroke-width:2.5px}
+.city .cw.st{fill:#a89272;font-weight:700;stroke:#2c241c}
+.city .cw.yn{fill:#e8d5b0;stroke:none;font-weight:700}
+.city .cw.big{fill:#a08a62;font-weight:700;stroke:#2e2618}
+.city .csub{fill:#a08a62;stroke:none}
+.city .csub.yn{fill:#e8d5b0}
+.city .cpl{fill:#8f7f66;font-weight:700;stroke:none}
+.city .cterr{fill:#7a6440;stroke:#0d0c0a;stroke-width:3px}
+.city .cstreet{fill:#6a5f50;stroke:#15130f;stroke-width:3px;letter-spacing:6px}
+.city .cgate{fill:#15130f;stroke:#5a4c38;stroke-width:2}
+.city .cgate.key{fill:#b08a50;stroke:#b08a50}
+.city .cgl{fill:#9a8a70;stroke:#0d0c0a;stroke-width:3px}
+.city .cgl.key{fill:#d8b070;font-weight:700}
+.city .cnote{fill:#7a6e5c;stroke:#0d0c0a;stroke-width:3px}
+.city .croad{fill:none;stroke:#6a5f50;stroke-width:1.6;stroke-dasharray:5 4}
+.city .ccross{fill:none;stroke:#6a5f50;stroke-width:1.6}
+.city .badge{display:none}
+.city .scale{display:none}

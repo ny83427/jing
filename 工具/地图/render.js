@@ -133,4 +133,12 @@ function render(M){
   const mk = [...defs].map(col => `<marker id="${M.id}-a${col.slice(1)}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`).join("");
   return `<svg class="map" id="svg-${M.id}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(M.title)}"><defs>${mk}</defs>${out.join("")}${txt.join("")}${rlines.join("")}${ptsOut.join("")}${labOut.join("")}${tagOut.join("")}${scale}</svg>`;
 }
-module.exports = {render, C, P};
+function projFor(M){
+  const [x0,y0,x1,y1]=M.box; const outline={type:"LineString",coordinates:[]};
+  for(let i=0;i<=20;i++) outline.coordinates.push([x0+(x1-x0)*i/20, y0]);
+  for(let i=0;i<=20;i++) outline.coordinates.push([x1, y0+(y1-y0)*i/20]);
+  for(let i=0;i<=20;i++) outline.coordinates.push([x1-(x1-x0)*i/20, y1]);
+  for(let i=0;i<=20;i++) outline.coordinates.push([x0, y1-(y1-y0)*i/20]);
+  return d3.geoConicConformal().parallels(M.par||[y0+(y1-y0)*0.25, y0+(y1-y0)*0.75]).rotate([-(x0+x1)/2,0]).fitExtent([[M.pad||14, M.pad||14],[M.W-(M.pad||14), M.H-(M.pad||14)]], outline);
+}
+module.exports = {render, C, P, projFor};

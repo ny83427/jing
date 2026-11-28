@@ -275,7 +275,7 @@ def main():
   </section>
   <section class="trailer">
     <video src="trailer.mp4" poster="img/Mockup.jpg" controls preload="none" playsinline></video>
-    <p>预告片　32 秒</p>
+    <p>预告片　75 秒</p>
   </section>
   <section class="vols">
     <a href="#p1"><img src="img/Vol1.jpg" alt="第一部"><span>第一部　阿罗诃</span></a>
