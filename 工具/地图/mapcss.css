@@ -1,0 +1,49 @@
+.map{display:block;font-family:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif}
+.map .sea{fill:#cddbe4}
+.map .land{fill:#f6f3ea;stroke:#9fb2bf;stroke-width:.8}
+.map .grat{fill:none;stroke:#ffffff;stroke-width:.7;opacity:.55}
+.map .mtn{fill:#d6c3a2;opacity:.62}
+.map .plateau{fill:#e6dcc8;opacity:.4}
+.map .desert{fill:#ecdcae;opacity:.85}
+.map .basin{fill:none}
+.map .lake{fill:#cddbe4;stroke:#9fb2bf;stroke-width:.6}
+.map .river{fill:none;stroke:#6b97b8;stroke-width:.9;opacity:.85}
+.map .river.big{stroke-width:1.5}
+.map .route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map .pt{stroke:#fff;stroke-width:1.6}
+.map text{paint-order:stroke;stroke:#f6f3ea;stroke-width:3.6px;stroke-linejoin:round}
+.map .pl{fill:#1d1c1a;font-weight:500}
+.map .pl.r1{font-weight:700}
+.map .region{fill:#7b6f5f;font-weight:600;opacity:.85}
+.map .terr{fill:#86653d;font-weight:500}
+.map .water{fill:#3d6b8e;font-weight:500;stroke:#cddbe4}
+.map .badge circle{fill:#fff;stroke:#1d1c1a;stroke-width:1.4}
+.map .badge text{fill:#1d1c1a;font-weight:700;stroke:none;font-family:"Noto Sans SC","Noto Sans CJK SC",sans-serif}
+.map .scale rect{fill:#ffffffd0;stroke:none}
+.map .scale path{fill:none;stroke:#1d1c1a;stroke-width:1.6}
+.map .scale text{fill:#1d1c1a;stroke:none;font-family:"Noto Sans SC","Noto Sans CJK SC",sans-serif}
+.city .cfield{fill:#efeadd}
+.city .cwall{fill:#fbf9f3;stroke:#6b5a45;stroke-width:3}
+.city .cward{fill:#e6dcc6}
+.city .cward.st{fill:#efcdbf}
+.city .cward.yn{fill:#b3261e}
+.city .cmarket{fill:#dcc58e}
+.city .cpalace{fill:#d3c8b6;stroke:#9c8b72;stroke-width:1}
+.city .cimp{fill:#ddd3c2}
+.city .cwater{fill:#bcd2e0;stroke:#8fb0c6}
+.city .cw{fill:#7a6e5e;stroke:#e6dcc6;stroke-width:2.5px}
+.city .cw.st{fill:#5e1712;font-weight:700;stroke:#efcdbf}
+.city .cw.yn{fill:#fff;stroke:none;font-weight:700}
+.city .cw.big{fill:#4b3d24;font-weight:700;stroke:#dcc58e}
+.city .csub{fill:#5e1712;stroke:none;font-weight:500}
+.city .csub.yn{fill:#fff}
+.city .cpl{fill:#4b3d30;font-weight:700;stroke:none}
+.city .cterr{fill:#86653d;stroke:#efeadd}
+.city .cstreet{fill:#8a7d6a;stroke:#fbf9f3;letter-spacing:6px}
+.city .cgate{fill:#fbf9f3;stroke:#6b5a45;stroke-width:2}
+.city .cgate.key{fill:#b3261e;stroke:#b3261e}
+.city .cgl{fill:#4b3d30;stroke:#efeadd}
+.city .cgl.key{fill:#b3261e;font-weight:700}
+.city .cnote{fill:#5b5852;stroke:#efeadd}
+.city .croad{fill:none;stroke:#5b5852;stroke-width:1.6;stroke-dasharray:5 4}
+.city .ccross{fill:none;stroke:#6b5a45;stroke-width:1.6}

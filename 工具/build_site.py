@@ -140,6 +140,10 @@ def main():
     trailer = ROOT / "预告片" / "景_预告片.mp4"
     if trailer.exists():
         shutil.copy(trailer, OUT / "trailer.mp4")
+    # 附录十二的交互版地图集（工具/地图/make.sh 生成）
+    atlas = ROOT / "地图" / "景_地图集.html"
+    if atlas.exists():
+        shutil.copy(atlas, OUT / "atlas.html")
 
     md = markdown.Markdown(extensions=["extra"])
     total = sum(c["chars"] for c in chapters)
@@ -255,7 +259,7 @@ def main():
 <header class="bar">
   <a href="index.html" class="brand">景</a>
   <span class="crumb">长篇小说　第一稿</span>
-  <span class="tools"><a href="gallery.html">封面</a><button data-act="dark" title="日间/夜间">◐</button></span>
+  <span class="tools"><a href="atlas.html">地图</a><a href="gallery.html">封面</a><button data-act="dark" title="日间/夜间">◐</button></span>
 </header>
 <main class="home">
   <section class="hero">
