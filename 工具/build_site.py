@@ -144,6 +144,12 @@ def main():
     atlas = ROOT / "地图" / "景_地图集.html"
     if atlas.exists():
         shutil.copy(atlas, OUT / "atlas.html")
+    # 三维附录的可维护源码；每次生成网站时同步到 docs/interactive/。
+    interactive = ROOT / "互动"
+    if interactive.exists():
+        for folder in interactive.iterdir():
+            if folder.is_dir() and (folder / "index.html").exists():
+                shutil.copytree(folder, OUT / "interactive" / folder.name)
 
     md = markdown.Markdown(extensions=["extra"])
     total = sum(c["chars"] for c in chapters)
@@ -159,6 +165,7 @@ def main():
         if not SHOW_CHAPTER_NOTES:
             body_html = re.sub(r"<hr\s*/?>\s*<p>附注[：:].*\Z", "", body_html, flags=re.S)
         body_html = body_html.replace('src="../图片/', 'src="img/fig/')
+        body_html = body_html.replace('href="../互动/', 'href="interactive/')
         body_html = nianbiao(body_html)
         body_html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>',
                            r'<figure class="fig"><a href="\2" target="_blank"><img src="\2" alt="\1" loading="lazy"></a><figcaption>\1</figcaption></figure>',
