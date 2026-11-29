@@ -10,24 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=26fbe658">
 <link rel="icon" href="img/icon.png">
-<link rel="prev" href="101.html"><link rel="next" href="103.html">
+<link rel="prev" href="101.html"><link rel="next" href="103.html"><link rel="stylesheet" href="interactive.css"><script src="interactive.js" defer></script>
 </head>
-<body class="">
+<body class="interactive-page">
 <script>try{if(localStorage.getItem('jing-dark')==='1')document.body.classList.add('dark');var fs=localStorage.getItem('jing-fs');if(fs)document.documentElement.style.setProperty('--fs',fs+'px');}catch(e){}</script>
-
-<header class="bar">
-  <a href="index.html" class="brand">景</a>
-  <span class="crumb"></span>
-  <span class="tools"><button id="tts-btn" title="朗读本章" hidden>▶ 朗读</button><button data-act="smaller" title="字号减小">A−</button><button data-act="bigger" title="字号加大">A＋</button><button data-act="dark" title="日间/夜间">◐</button></span>
+<header class="viewer-bar">
+<a class="viewer-brand" href="index.html">景</a>
+<h1>附录十三　会昌出走：三维路线图</h1>
+<nav aria-label="附录导航"><a href="index.html#toc">目录</a><a href="101.html" title="附录十二　地图">上一篇</a><a href="103.html" title="附录十四　走进大秦寺：三维生活空间">下一篇</a><button id="viewer-info">使用说明</button><button id="viewer-fullscreen">全屏</button></nav>
 </header>
-<main class="reader" data-slug="102.html" data-title="附录十三　会昌出走：三维路线图">
-  
-  
-  <h1>附录十三　会昌出走：三维路线图</h1>
-  <article>
+<main class="viewer-stage"><iframe src="interactive/huichang/index.html?embed=1" title="附录十三　会昌出走：三维路线图" allow="fullscreen" allowfullscreen></iframe></main>
+<dialog id="viewer-explanation" aria-labelledby="viewer-info-title"><div class="dialog-heading"><h2 id="viewer-info-title">使用说明与依据</h2><button id="viewer-close">关闭说明</button></div><article><!-- interactive: huichang -->
+
 <p>从长安出开远门，沿河西走到沙州，再穿过莫贺延碛，到西州分路：景福随商队北入天山草原，灵宝翻越葱岭，经缚喝、木鹿，继续西赴巴格达本部。本图展示小说第七十六至八十五章中的去程，止于850年，不包含灵宝返程及尾声的克烈部。</p>
-<p><strong><a href="interactive/huichang/index.html">打开独立三维地图</a></strong>。独立页面更适合全屏观察，也可直接使用下方嵌入地图。</p>
-<iframe src="interactive/huichang/index.html" title="会昌出走：可旋转、缩放与分段播放的三维路线图" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:820px;border:1px solid #bcb8a8;border-radius:8px;"></iframe>
+
+
 
 <h2>如何查看</h2>
 <ul>
@@ -46,22 +43,7 @@
 <li>地形：<a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a>（Mapzen／Tilezen）。</li>
 <li>图形引擎：<a href="https://maplibre.org/">MapLibre GL JS</a>，程序及许可证随仓库保存。</li>
 <li>路线基础：本书附录十二及仓库 <code>工具/地图/places.js</code>、<code>maps.js</code>；精确古道可参照严耕望《唐代交通图考》、谭其骧主编《中国历史地图集》第五册。</li>
-</ul>
-  </article>
-  <p class="ver">版本 v0.1　状态 三维模拟（待作者审）　·　本章约 563 字</p>
-  <nav class="pn"><a href="101.html" rel="prev">← 附录十二　地图</a><a href="index.html#toc" class="up">目录</a><a href="103.html" rel="next">附录十四　走进大秦寺：三维生活空间 →</a></nav>
-</main>
-<div id="tts-bar" class="tts-bar" hidden>
-  <button data-tts="prev" title="上一段">⏮</button>
-  <button data-tts="toggle" class="tts-main" title="播放/暂停">❚❚</button>
-  <button data-tts="next" title="下一段">⏭</button>
-  <button data-tts="stop" title="停止">■</button>
-  <label>语速<select data-tts="rate"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option><option value="1.8">1.8×</option></select></label>
-  <label class="tts-voice">声音<select data-tts="voice"></select></label>
-  <label class="tts-auto"><input type="checkbox" data-tts="auto" checked>读完自动下一章</label>
-  <span class="tts-tip">朗读时点任一段落，可从该段读起</span>
-</div>
-
+</ul></article></dialog>
 <script src="app.js?v=26fbe658"></script>
 </body>
 </html>

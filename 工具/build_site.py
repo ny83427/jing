@@ -130,6 +130,8 @@ def main():
     shutil.copy(IMG_SRC / "icon.png", OUT / "img" / "icon.png")
     shutil.copy(Path(__file__).parent / "site" / "style.css", OUT / "style.css")
     shutil.copy(Path(__file__).parent / "site" / "app.js", OUT / "app.js")
+    for name in ("interactive.css", "interactive.js"):
+        shutil.copy(Path(__file__).parent / "site" / name, OUT / name)
     (OUT / ".nojekyll").write_text("")
     fig_src = ROOT / "图片"
     if fig_src.exists():
@@ -150,6 +152,8 @@ def main():
         for folder in interactive.iterdir():
             if folder.is_dir() and (folder / "index.html").exists():
                 shutil.copytree(folder, OUT / "interactive" / folder.name)
+            elif folder.is_file() and folder.suffix in (".css", ".js"):
+                shutil.copy(folder, OUT / "interactive" / folder.name)
 
     md = markdown.Markdown(extensions=["extra"])
     total = sum(c["chars"] for c in chapters)
@@ -213,6 +217,29 @@ def main():
             extra += f'<link rel="prev" href="{prev_c["slug"]}">'
         if next_c:
             extra += f'<link rel="next" href="{next_c["slug"]}">'
+        # 带声明的地图／模型附录使用全窗口模板，正文作为可打开的说明。
+        viewer = re.search(r'<!--\s*interactive:\s*([a-z0-9-]+)\s*-->', c["body"])
+        if viewer:
+            scene = viewer.group(1)
+            if not (interactive / scene / "index.html").is_file():
+                raise ValueError(f"互动场景不存在: {scene}")
+            explanation = re.sub(r'<iframe\b.*?</iframe>', '', body_html, flags=re.S)
+            explanation = re.sub(r'<p><strong><a href="interactive/.*?</p>', '', explanation, flags=re.S)
+            links = '<a href="index.html#toc">目录</a>'
+            if prev_c:
+                links += f'<a href="{prev_c["slug"]}" title="{html.escape(prev_c["title"])}">上一篇</a>'
+            if next_c:
+                links += f'<a href="{next_c["slug"]}" title="{html.escape(next_c["title"])}">下一篇</a>'
+            content = f'''<header class="viewer-bar">
+<a class="viewer-brand" href="index.html">景</a>
+<h1>{html.escape(c["title"])}</h1>
+<nav aria-label="附录导航">{links}<button id="viewer-info">使用说明</button><button id="viewer-fullscreen">全屏</button></nav>
+</header>
+<main class="viewer-stage"><iframe src="interactive/{scene}/index.html?embed=1" title="{html.escape(c["title"])}" allow="fullscreen" allowfullscreen></iframe></main>
+<dialog id="viewer-explanation" aria-labelledby="viewer-info-title"><div class="dialog-heading"><h2 id="viewer-info-title">使用说明与依据</h2><button id="viewer-close">关闭说明</button></div><article>{explanation}</article></dialog>'''
+            extra += '<link rel="stylesheet" href="interactive.css"><script src="interactive.js" defer></script>'
+            (OUT / c["slug"]).write_text(page(f"{c['title']}｜景", content, extra, "interactive-page"), encoding="utf-8")
+            continue
         (OUT / c["slug"]).write_text(page(f"{c['title']}｜景", content, extra), encoding="utf-8")
 
     # 目录

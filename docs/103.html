@@ -10,24 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=26fbe658">
 <link rel="icon" href="img/icon.png">
-<link rel="prev" href="102.html">
+<link rel="prev" href="102.html"><link rel="stylesheet" href="interactive.css"><script src="interactive.js" defer></script>
 </head>
-<body class="">
+<body class="interactive-page">
 <script>try{if(localStorage.getItem('jing-dark')==='1')document.body.classList.add('dark');var fs=localStorage.getItem('jing-fs');if(fs)document.documentElement.style.setProperty('--fs',fs+'px');}catch(e){}</script>
-
-<header class="bar">
-  <a href="index.html" class="brand">景</a>
-  <span class="crumb"></span>
-  <span class="tools"><button id="tts-btn" title="朗读本章" hidden>▶ 朗读</button><button data-act="smaller" title="字号减小">A−</button><button data-act="bigger" title="字号加大">A＋</button><button data-act="dark" title="日间/夜间">◐</button></span>
+<header class="viewer-bar">
+<a class="viewer-brand" href="index.html">景</a>
+<h1>附录十四　走进大秦寺：三维生活空间</h1>
+<nav aria-label="附录导航"><a href="index.html#toc">目录</a><a href="102.html" title="附录十三　会昌出走：三维路线图">上一篇</a><button id="viewer-info">使用说明</button><button id="viewer-fullscreen">全屏</button></nav>
 </header>
-<main class="reader" data-slug="103.html" data-title="附录十四　走进大秦寺：三维生活空间">
-  
-  
-  <h1>附录十四　走进大秦寺：三维生活空间</h1>
-  <article>
+<main class="viewer-stage"><iframe src="interactive/daqin/index.html?embed=1" title="附录十四　走进大秦寺：三维生活空间" allow="fullscreen" allowfullscreen></iframe></main>
+<dialog id="viewer-explanation" aria-labelledby="viewer-info-title"><div class="dialog-heading"><h2 id="viewer-info-title">使用说明与依据</h2><button id="viewer-close">关闭说明</button></div><article><!-- interactive: daqin -->
+
 <p>从寺门口的一盏灯，到经房里的一张长案；从礼拜殿里的赞词，到药柜上的两种文字。这座三维院落帮助读者辨认小说中人物礼拜、译经、居住、做饭、施济和诊治的空间。</p>
-<p><strong><a href="interactive/daqin/index.html">打开独立三维场景</a></strong>。建议先看全寺俯瞰，再点击地点；经房、药房、诊治处、灶房、住处和礼拜殿均可揭顶观察陈设。</p>
-<iframe src="interactive/daqin/index.html" title="走进大秦寺：可旋转、揭顶与分地点观察的三维生活空间" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:860px;border:1px solid #bcb8a8;border-radius:8px;"></iframe>
+
+
 
 <h2>如何查看</h2>
 <ul>
@@ -109,22 +106,7 @@
 <p>药房与诊治处分设于前院两侧，是本次模拟安排。第21章病人曾被安置在受损正殿的东半部隔离，不能把新增房间理解为全书始终使用的医馆。粥棚采用移到坊街后的阶段。寺内床位不代表伊斯一家或灵宝一家终身都住在同一处；灵宝婚后另有坊南住处。</p>
 <p>不同年代的空间与人物被合并用于说明生活，画中小像仅代表活动，不是全书人物同日聚集。药材、器具与诊治场景为文学展示，不提供用药或医疗操作指导。</p>
 <h2>程序与浏览</h2>
-<p>场景由Three.js绘制，程序和许可证随仓库保存；无需登录或调用私有预览网站。支持WebGL时使用硬件三维渲染；不支持时切换SVG兼容绘制，部分光影和贴图会简化。较旧的浏览器可能不支持ES模块，建议使用较新的Chrome、Edge、Firefox或Safari。</p>
-  </article>
-  <p class="ver">版本 v0.1　状态 小说空间模拟（待作者审）　·　本章约 855 字</p>
-  <nav class="pn"><a href="102.html" rel="prev">← 附录十三　会昌出走：三维路线图</a><a href="index.html#toc" class="up">目录</a><span></span></nav>
-</main>
-<div id="tts-bar" class="tts-bar" hidden>
-  <button data-tts="prev" title="上一段">⏮</button>
-  <button data-tts="toggle" class="tts-main" title="播放/暂停">❚❚</button>
-  <button data-tts="next" title="下一段">⏭</button>
-  <button data-tts="stop" title="停止">■</button>
-  <label>语速<select data-tts="rate"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option><option value="1.8">1.8×</option></select></label>
-  <label class="tts-voice">声音<select data-tts="voice"></select></label>
-  <label class="tts-auto"><input type="checkbox" data-tts="auto" checked>读完自动下一章</label>
-  <span class="tts-tip">朗读时点任一段落，可从该段读起</span>
-</div>
-
+<p>场景由Three.js绘制，程序和许可证随仓库保存；无需登录或调用私有预览网站。支持WebGL时使用硬件三维渲染；不支持时切换SVG兼容绘制，部分光影和贴图会简化。较旧的浏览器可能不支持ES模块，建议使用较新的Chrome、Edge、Firefox或Safari。</p></article></dialog>
 <script src="app.js?v=26fbe658"></script>
 </body>
 </html>
