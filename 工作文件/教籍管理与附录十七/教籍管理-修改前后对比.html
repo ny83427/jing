@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教籍管理：修改前后对比</title><style>
+body{margin:0;background:#f3ecdc;color:#2b2621;font-family:"Noto Serif SC","Songti SC","SimSun",serif;line-height:1.9}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:26px;letter-spacing:.1em;margin:0 0 6px} .sub{color:#6b6155;font-size:14px;margin:0 0 26px}
+h2{font-size:20px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid #d6cab2}
+section{margin:0 0 26px} h3{font-size:17px;margin:0 0 4px} .id{display:inline-block;background:#8a6d3b;color:#f3ecdc;border-radius:3px;padding:0 .5em;margin-right:.6em;font-family:system-ui,sans-serif;font-size:13px}
+.goal{margin-left:.8em;color:#6b6155;font-size:13px;font-weight:400} .note{margin:0 0 8px;color:#6b6155;font-size:14.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px} .col{background:#ece3cf;border-radius:4px;padding:10px 14px} .col h4{margin:0 0 4px;font-size:13px;color:#6b6155;font-weight:400;letter-spacing:.2em}
+.col p{margin:0;font-size:17px;text-align:justify}
+del{background:#f3c9c0;text-decoration:line-through;text-decoration-color:#b04a3a} ins{background:#cfe3bf;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:14.5px} td,th{border:1px solid #d6cab2;padding:6px 9px;vertical-align:top;text-align:left} th{background:#ece3cf}
+ul{margin:6px 0 0;padding-left:1.4em;font-size:15.5px}
+@media (max-width:720px){.pair{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>教籍管理：修改前后对比</h1><p class="sub">底本：仓库 main（d7e4769）。共 4 处，涉及第 32、43、55 章；红色删去，绿色新增。作者已审，2026-12-22 提交。</p>
+<h2>新的规矩</h2><table><tr><th></th><th>长安没有主教时（天宝末至元和五年）</th><th>元和五年景净受按手以后</th></tr><tr><th>信众</th><td>停领荐饼、革籍，都由总管会同守规监护、众长老议定，议定就办；革籍的随下一封信报本部</td><td>主教定，报本部知道</td></tr><tr><th>按立过的、许过誓的</th><td>长安只能停职；革与不革报本部，本部回文以前不革</td><td>主教定，报本部知道；本人可以向牧首申诉</td></tr></table><ul><li>依据：处分的权在主教一级；本部对远省一向放权，远省都主教免于到会，六年一信；圣职的去留归上一级。详见附录十七第五节。</li><li>右边一栏正文里没有写到的场面，这次没有添；只写进了附录。</li></ul>
+<h2>改动（4 处）</h2>
+<section><h3><span class="id">J1</span>第三十二章　手令<span class="goal">v0.5 → v0.6</span></h3><p class="note">手令原文。信众与神职分开：信众的停领、革籍，长安议定就办，事后报备；按立过的、许过誓的，长安只能停职，革与不革等本部回文。后面&quot;殿里有好几个人往约南长老那边看了一眼&quot;原样接上。</p><div class="pair"><div class="col old"><h4>修改前</h4><p>头一件：长安暂不设主教，主教该定的事，由总管会同守规监护、众长老议定<del>；寺中有人</del>犯了大错，议要革籍的，报本部，本部回文以前，不革。</p></div><div class="col new"><h4>修改后</h4><p>头一件：长安暂不设主教，主教该定的事，由总管会同守规监护、众长老议定<ins>。信众</ins>犯了大错，<ins>停他领荐饼，长安议定就是；</ins>议要革籍的<ins>，也由长安定，定了，随下一封信报本部。按立过的，许过誓的，长安只能停他的职，革不革</ins>，报本部，本部回文以前，不革。</p></div></div></section>
+<section><h3><span class="id">J2</span>第四十三章　纳尔赛<span class="goal">v0.8 → v0.9</span></h3><p class="note">议事开头复述手令。删去&quot;革籍报本部&quot;半句：下一段萨摩安紧接着就说了按立过的人该怎么办，这里只留&quot;谁来议&quot;。萨摩安那句、伊斯&quot;照手令，长安革不了你&quot;那句，都是说神职，与新手令相合，不动。</p><div class="pair"><div class="col old"><h4>修改前</h4><p>照手令，长安暂不设主教，主教该定的事，由总管会同守规监护、众长老议定<del>，革籍报本部，本部回文以前不革</del>。阿撒列、玛尔雅、萨摩安坐在前排</p></div><div class="col new"><h4>修改后</h4><p>照手令，长安暂不设主教，主教该定的事，由总管会同守规监护、众长老议定。阿撒列、玛尔雅、萨摩安坐在前排</p></div></div></section>
+<section><h3><span class="id">J3</span>第四十三章　纳尔赛<span class="goal">v0.8 → v0.9</span></h3><p class="note">顺带查出的一处前后不一，请定夺。原文读起来是拔阿罗当年已被革籍；可第二十八章议而未决，第三十二章手令正是为此而下，第五十五章他回来还站在殿里、荐饼还传到他跟前，萨布里舒还说&quot;当革籍&quot;，可见一直没有革。改成假设的口气，萨布里舒的意思（闲话堵不住，不必怕）不变。</p><div class="pair"><div class="col old"><h4>修改前</h4><p>那年拔阿罗戴着枷出春明门，我主张革他的籍<del>，</del>革了，闲话也<del>没有</del>少一句。</p></div><div class="col new"><h4>修改后</h4><p>那年拔阿罗戴着枷出春明门，我主张革他的籍<ins>。就是</ins>革了，闲话也少<ins>不了</ins>一句。</p></div></div></section>
+<section><h3><span class="id">J4</span>第五十五章　纳尔赛<span class="goal">v0.7 → v0.8</span></h3><p class="note">拔阿罗是信众，照新手令长安自己能定，景净不能再拿&quot;要报本部&quot;来挡。改成他自己担：能革，他不革。萨摩安记的那一行&quot;师父未责，听众自择&quot;和&quot;往后有人要拿来说的&quot;原样接上，分量比原来重。</p><div class="pair"><div class="col old"><h4>修改前</h4><p>景净说：&quot;他是遇赦回来的人。手令上写着，<del>革籍</del>要<del>报本部</del>，<del>回文以前</del>不革。何况他说的，也不全是辱。&quot;</p></div><div class="col new"><h4>修改后</h4><p>景净说：&quot;他是遇赦回来的人。<ins>革一个信众的籍，</ins>手令上写着，<ins>长安自己议定。</ins>要<ins>议</ins>，<ins>我说</ins>不革。何况他说的，也不全是辱。&quot;</p></div></div></section>
+<h2>查过不动的</h2><table><tr><th>位置</th><th>原文</th><th>为什么不动</th></tr>
+<tr><td>第28章</td><td>长老议拔阿罗，哈达德说&quot;革籍要主教来定&quot;，议到半夜&quot;革也议不成&quot;</td><td>手令下来以前的事，正是没有主教的难处，不动</td></tr>
+<tr><td>第31章</td><td>伯父细问议拔阿罗那一夜</td><td>不动</td></tr>
+<tr><td>第38章</td><td>萨摩安说执事受职得主教按手，乡主教按不了</td><td>按立的规矩，与教籍无关，不动</td></tr>
+<tr><td>第40章</td><td>萨摩安：&quot;许过誓的人犯了誓，牧首才定得了，长安这里议得出一个意思，定不了，只能报&quot;；宁恕回信&quot;不革你的籍&quot;</td><td>约南是许过誓的前主教，照新手令也是报本部，不动</td></tr>
+<tr><td>第43章</td><td>萨摩安：&quot;革不革，要报本部，本部回文以前，长安只能停他的职&quot;；伊斯：&quot;照手令，长安革不了你。本部回文以前，你还是寺里的人&quot;</td><td>纳尔赛是按立过的人，照新手令正该如此，不动</td></tr>
+<tr><td>第44章</td><td>牧首回信：纳尔赛不革，停职到信到长安那一天为止</td><td>不动</td></tr>
+<tr><td>第58章</td><td>景净自述&quot;没有革他的籍&quot;</td><td>指约南，不动</td></tr>
+<tr><td>第37、44章</td><td>&quot;凡与官府往来只走一线……得先写信报本部&quot;</td><td>是手令的另一条，与教籍无关，不动</td></tr>
+</table></main></body></html>

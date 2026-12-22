@@ -70,7 +70,7 @@ a:hover{text-decoration:underline}
 .toc-single{margin:8px 0 !important}
 .toc-gap{height:36px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .toc li{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dotted var(--line)}
-/* 章名（含序章、尾声、后记）24px，为原来的 1.5 倍；附录标题长，仍用 16px */
+/* 章名（含序章、尾声、后记）24px，为原来的 1.5 倍；附录标题 20px，为原来的 1.25 倍 */
 .toc li a{font-size:24px;white-space:nowrap}
 .toc li .n{color:var(--ink2);font-size:12px;font-family:system-ui,sans-serif;flex:none;margin-left:6px}
 .toc li a.read::after{content:"　·已读";color:var(--ink2);font-size:12px}
@@ -79,7 +79,7 @@ a:hover{text-decoration:underline}
 .toc-app ol{display:block;columns:2;column-gap:36px}
 .toc-app li{break-inside:avoid}
 .toc-app li{padding:6px 0}
-.toc-app li a{display:flex;gap:1em;align-items:baseline;min-width:0;font-size:16px;white-space:normal}
+.toc-app li a{display:flex;gap:1em;align-items:baseline;min-width:0;font-size:20px;white-space:normal}
 .toc-app li a b{font-weight:400;color:var(--ink2);white-space:nowrap;flex:none}
 .toc-app li a .t{line-height:1.5}
 .toc-app li a.read::after{flex:none;white-space:nowrap}
@@ -102,7 +102,7 @@ a:hover{text-decoration:underline}
   .toc-part{font-size:34px;letter-spacing:.2em}
   .toc-vol h3{font-size:22px}
   .toc li a{font-size:21px}
-  .toc-app li a{font-size:16px}
+  .toc-app li a{font-size:20px}
   :root{--fs:18px}
   .hero{grid-template-columns:1fr;gap:28px}
   .cover-main{max-width:300px;margin:0 auto;display:block}
