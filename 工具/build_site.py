@@ -166,6 +166,9 @@ def main():
         body_html = md.convert(c["body"])
         if not SHOW_EPIGRAPH:
             body_html = re.sub(r"\A\s*<blockquote>.*?</blockquote>\s*", "", body_html, count=1, flags=re.S)
+        else:
+            # 章首题记单独标记，样式与正文里的引文分开
+            body_html = re.sub(r"\A(\s*)<blockquote>", r'\1<blockquote class="epigraph">', body_html, count=1)
         if not SHOW_CHAPTER_NOTES:
             body_html = re.sub(r"<hr\s*/?>\s*<p>附注[：:].*\Z", "", body_html, flags=re.S)
         body_html = body_html.replace('src="../图片/', 'src="img/fig/')

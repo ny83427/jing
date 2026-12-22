@@ -3,6 +3,7 @@
   --accent:#8a6d3b; --fs:19px;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
   --brush:"Ma Shan Zheng","STKaiti","KaiTi",serif;
+  --kai:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi","楷体","AR PL UKai CN",var(--serif);
 }
 body.dark{--paper:#1d1b18; --paper2:#25221e; --ink:#d9d0c0; --ink2:#958a7a; --line:#3a352e; --accent:#c4a571}
 *{box-sizing:border-box}
@@ -28,9 +29,15 @@ a:hover{text-decoration:underline}
 .vol-title{text-align:center;color:var(--ink2);letter-spacing:.4em;font-size:.95em}
 .reader h1{text-align:center;font-weight:600;font-size:1.6em;letter-spacing:.25em;margin:.6em 0 1.4em}
 .reader article p{margin:0 0 1em;text-indent:2em;text-align:justify}
-.reader blockquote{margin:0 0 2.4em;padding:0 1.5em;color:var(--ink2);font-size:.88em;line-height:1.9;border:none}
-.reader blockquote p{text-indent:0;text-align:center}
-.reader blockquote p:last-child{text-align:right;font-size:.9em}
+/* 正文里的引文（经文、史料、诗）：楷体，左侧一道色线，字号不小于正文 */
+.reader blockquote{margin:1.5em 0 1.7em;padding:.8em 1.3em .8em 1.4em;border:none;border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
+  background:color-mix(in srgb,var(--paper2) 75%,transparent);color:var(--ink);font-family:var(--kai);font-size:1.06em;line-height:1.9}
+.reader blockquote p{margin:0 0 .6em;text-indent:0;text-align:justify}
+.reader blockquote p:last-child{margin-bottom:0}
+/* 章首碑文题记（SHOW_EPIGRAPH 打开时才出现）：居中小字，末行出处靠右 */
+.reader blockquote.epigraph{margin:0 0 2.4em;padding:0 1.5em;border:none;border-radius:0;background:none;color:var(--ink2);font-family:inherit;font-size:.88em;line-height:1.9}
+.reader blockquote.epigraph p{margin:0 0 1em;text-indent:0;text-align:center}
+.reader blockquote.epigraph p:last-child{text-align:right;font-size:.9em}
 .reader hr{border:none;height:1.6em;margin:2.2em 0;display:flex;justify-content:center;align-items:center;background:linear-gradient(90deg,transparent 0 22%,var(--line) 22% 36%,transparent 36% 64%,var(--line) 64% 78%,transparent 78%) center/100% 1px no-repeat}
 .reader hr::after{content:"";width:5.6em;height:1.45em;background:var(--accent);opacity:.85;-webkit-mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii02NCAtNjQgMTI4IDEyOCI+PGcgZmlsbD0iIzAwMCI+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMCkiPjxwYXRoIGQ9Ik0tNiAtOSBMLTE1IC01MCBRMCAtNDYgMTUgLTUwIEw2IC05IFoiLz48Y2lyY2xlIGN4PSItMTUiIGN5PSItNTUiIHI9IjQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTU4IiByPSI0LjQiLz48Y2lyY2xlIGN4PSIxNSIgY3k9Ii01NSIgcj0iNCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiPjxwYXRoIGQ9Ik0tNiAtOSBMLTE1IC01MCBRMCAtNDYgMTUgLTUwIEw2IC05IFoiLz48Y2lyY2xlIGN4PSItMTUiIGN5PSItNTUiIHI9IjQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTU4IiByPSI0LjQiLz48Y2lyY2xlIGN4PSIxNSIgY3k9Ii01NSIgcj0iNCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxODApIj48cGF0aCBkPSJNLTYgLTkgTC0xNSAtNTAgUTAgLTQ2IDE1IC01MCBMNiAtOSBaIi8+PGNpcmNsZSBjeD0iLTE1IiBjeT0iLTU1IiByPSI0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9Ii01OCIgcj0iNC40Ii8+PGNpcmNsZSBjeD0iMTUiIGN5PSItNTUiIHI9IjQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSI+PHBhdGggZD0iTS02IC05IEwtMTUgLTUwIFEwIC00NiAxNSAtNTAgTDYgLTkgWiIvPjxjaXJjbGUgY3g9Ii0xNSIgY3k9Ii01NSIgcj0iNCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItNTgiIHI9IjQuNCIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iLTU1IiByPSI0Ii8+PC9nPjxjaXJjbGUgcj0iOSIvPjwvZz48L3N2Zz4=") center/1.45em 1.45em space no-repeat;mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii02NCAtNjQgMTI4IDEyOCI+PGcgZmlsbD0iIzAwMCI+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMCkiPjxwYXRoIGQ9Ik0tNiAtOSBMLTE1IC01MCBRMCAtNDYgMTUgLTUwIEw2IC05IFoiLz48Y2lyY2xlIGN4PSItMTUiIGN5PSItNTUiIHI9IjQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTU4IiByPSI0LjQiLz48Y2lyY2xlIGN4PSIxNSIgY3k9Ii01NSIgcj0iNCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiPjxwYXRoIGQ9Ik0tNiAtOSBMLTE1IC01MCBRMCAtNDYgMTUgLTUwIEw2IC05IFoiLz48Y2lyY2xlIGN4PSItMTUiIGN5PSItNTUiIHI9IjQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iLTU4IiByPSI0LjQiLz48Y2lyY2xlIGN4PSIxNSIgY3k9Ii01NSIgcj0iNCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxODApIj48cGF0aCBkPSJNLTYgLTkgTC0xNSAtNTAgUTAgLTQ2IDE1IC01MCBMNiAtOSBaIi8+PGNpcmNsZSBjeD0iLTE1IiBjeT0iLTU1IiByPSI0Ii8+PGNpcmNsZSBjeD0iMCIgY3k9Ii01OCIgcj0iNC40Ii8+PGNpcmNsZSBjeD0iMTUiIGN5PSItNTUiIHI9IjQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSI+PHBhdGggZD0iTS02IC05IEwtMTUgLTUwIFEwIC00NiAxNSAtNTAgTDYgLTkgWiIvPjxjaXJjbGUgY3g9Ii0xNSIgY3k9Ii01NSIgcj0iNCIvPjxjaXJjbGUgY3g9IjAiIGN5PSItNTgiIHI9IjQuNCIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iLTU1IiByPSI0Ii8+PC9nPjxjaXJjbGUgcj0iOSIvPjwvZz48L3N2Zz4=") center/1.45em 1.45em space no-repeat}
 .ver{margin-top:3em;text-align:center;color:var(--ink2);font-size:13px;line-height:1.6}
