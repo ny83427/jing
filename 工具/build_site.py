@@ -22,6 +22,8 @@ IMG_SRC = ROOT / "封面"
 SHOW_EPIGRAPH = False
 # 章末"附注"（人名对照、史实说明等）：网页不显示，保证阅读连贯；正文 Markdown 保留（2026-11-09）。
 SHOW_CHAPTER_NOTES = False
+# 章末"版本／状态／本章约多少字"一行：网页不显示，只保留在正文 Markdown 里（2026-12-21）。
+SHOW_VERSION = False
 
 def nianbiao(body_html):
     """年表：表头含"公元""年号"的表格加 class，单元格加 data-label，供手机端卡片排版。"""
@@ -201,7 +203,7 @@ def main():
   <article>
 {body_html}
   </article>
-  <p class="ver">{html.escape(c['version'])}　·　本章约 {c['chars']:,} 字</p>
+  {f'<p class="ver">{html.escape(c["version"])}　·　本章约 {c["chars"]:,} 字</p>' if SHOW_VERSION else ''}
   {nav}
 </main>
 <div id="tts-bar" class="tts-bar" hidden>
