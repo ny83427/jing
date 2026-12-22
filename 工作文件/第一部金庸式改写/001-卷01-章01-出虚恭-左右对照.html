@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一章　出虚恭 main v0.6 ↔ 改写稿 v0.10</title><style>body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f8fa;color:#1f2328}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d0d7de;padding:12px 18px;z-index:2}
+h1{font-size:17px;margin:0 0 4px}.sum{font-size:13px;color:#59636e}
+table{border-collapse:collapse;width:100%;table-layout:fixed;background:#fff}
+th{position:sticky;top:62px;background:#eaeef2;font-size:13px;padding:6px;border-bottom:1px solid #d0d7de}
+td{vertical-align:top;padding:8px 14px;font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-all;border-bottom:1px solid #e6e8eb;width:50%}
+td.a{background:#fff5f5}td.b{background:#f2fff4}td.empty{background:#f6f8fa}
+del{background:#ffc1bf;text-decoration:line-through;text-decoration-color:#cf222e88}ins{background:#acf2bd;text-decoration:none}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}header{background:#161b22;border-color:#30363d}table{background:#0d1117}th{background:#21262d;border-color:#30363d}td{border-color:#21262d}td.a{background:#2a1215}td.b{background:#0f2417}td.empty{background:#161b22}del{background:#6e2a2a;color:#ffd7d5}ins{background:#1f6f3a;color:#dcffe4}.sum{color:#9198a1}}</style></head><body>
+<header><h1>第一章　出虚恭　左：main v0.6　右：改写稿 v0.10</h1>
+<div class="sum">按内容对齐：同一行左右是对应的同一段戏（改写稿把几段并成一段的，左栏几段并排在一格里）。左栏红色为删去的字句，右栏绿色为新增的字句；整格红或整格绿是整段删去或整段新写。共 66 行，其中未改动 7 行。</div></header>
+<table><tr><th>main v0.6（修改前）</th><th>改写稿 v0.10（修改后）</th></tr>
+<tr><td># 第一部　阿罗诃</td><td># 第一部　阿罗诃</td></tr>
+<tr><td># 第一卷　郭子仪</td><td># 第一卷　郭子仪</td></tr>
+<tr><td>## 第一章　出虚恭</td><td>## 第一章　出虚恭</td></tr>
+<tr><td>&gt; 能散禄赐，不积于家。</td><td>&gt; 能散禄赐，不积于家。</td></tr>
+<tr><td class="empty"></td><td class="b"><ins>&gt;</ins></td></tr>
+<tr><td class="a"><del>&gt;</del></td><td class="empty"></td></tr>
+<tr><td>&gt; ——《大秦景教流行中国碑》</td><td>&gt; ——《大秦景教流行中国碑》</td></tr>
+<tr><td class="a">灵州城<del>外</del>的黄河<del>还封着冰，</del>冰面上<del>积了一冬的雪</del>，<del>被风刮得一道一道的，像是谁拿梳子梳过</del>。<del>
+
+</del>这是天宝十五载<del>的</del>二月。<del>正月初一，</del>安禄山在洛阳称<del>了大燕皇</del>帝<del>。</del>消息传到<del>灵州，已是正月下旬</del>，城里没<del>有</del>人哭，也没<del>有</del>人骂，只是各家<del>各户把</del>门<del>关得比往年</del>早<del>些</del>，<del>街上卖胡饼的摊子收得比往年早些，夜里巡城的</del>更夫<del>，</del>梆<del>子也敲得比往年</del>紧<del>些</del>。<del>灵州是朔方节度使的治所，城不算大，驻的兵却多，一年到头满街都是马粪味和皮革味。白天，兵卒们在城外校场上操练，喊杀声隔着城墙一阵一阵地传进来；到了晚上，城里便静得出奇，只听得风从河面上刮过来，刮得家家户户的窗纸噗噗作响。</del></td><td class="b"><ins>暮鼓才敲过头一通，</ins>灵州城<ins>里已是家家闭户。卖胡饼</ins>的<ins>收了炉子，酒肆上了门板，一条大街自东望到西，只剩几个巡街兵卒，缩着脖子，怀抱槊杆，不住跺脚。风从</ins>黄河冰面上<ins>卷进城来</ins>，<ins>满城窗纸噗噗乱响</ins>。这是天宝十五载二月。<ins>自打</ins>安禄山<ins>正月里</ins>在洛阳<ins>僭号</ins>称帝<ins>的</ins>消息传到，城里没人哭，也没人骂，只是各家<ins>关</ins>门<ins>一日</ins>早<ins>似一日</ins>，更夫<ins>敲</ins>梆<ins>一夜</ins>紧<ins>似一夜</ins>。</td></tr>
+<tr><td class="a"><del>郭子仪是二月初从云中撤回来的。</del></td><td class="empty"></td></tr>
+<tr><td class="a"><del>去年腊月，他领着朔方军出了灵州，沿黄河往东，一路拔了静边军，在河曲打败了叛将高秀岩，又挥兵北上，把云中城围了起来。云中还没有打下，朝廷的敕书到了，叫他解了云中之围，回朔方添兵，再图东进。他回城那天，百姓站在街道两旁看，只见老将军骑在马上，胡须上结着一层白霜，脸色和平常一样，既看不出打了胜仗的得意，也看不出无功而返的懊恼。有人说郭子仪这人沉得住气，也有人说他城府深，说来说去，谁也说不清他心里在想什么。</del></td><td class="empty"></td></tr>
+<tr><td class="a"><del>段老七是郭子仪的亲兵，跟了他十几年，也说不清。他只知道一样：郭公眼睛望着哪里，心里就在想哪里。这些天郭子仪常常一个人站在节度使府的廊下，背着手，望着东边，一站就是小半个时辰。</del></td><td class="b"><ins>节度使府廊下站着两人。前头一个须发花白，身披旧裘，负手望着东边天色；后头一个按刀侍立，相隔五六步，是个四十来岁的黑壮汉子，一道刀疤自左眉骨斜划到嘴角，将一张脸分作两半。前头的是朔方节度使郭子仪，后头的是他亲兵段老七。</ins></td></tr>
+<tr><td class="a"><del>这天傍晚，</del>郭子仪<del>议完</del>了<del>事</del>，<del>把段老七叫到跟前，吩咐</del>道：&quot;老七，你<del>去</del>城西一趟，把那个胡僧叫来，有件差事<del>要</del>交代他。也不用催，叫他吃过饭再来，二更以前到<del>就行</del>。&quot;<del>
+
+</del>段老七应了<del>一声</del>，披上皮袄出<del>了门</del>。</td><td class="b">郭子仪<ins>望</ins>了<ins>良久</ins>，<ins>回过头来说</ins>道：&quot;老七，你<ins>到</ins>城西<ins>走</ins>一趟，把那个胡僧叫来，有件差事交代他。也不用催，叫他吃过饭再来，二更以前到<ins>便是</ins>。&quot;段老七应了，披上皮袄出<ins>府</ins>。</td></tr>
+<tr><td class="a"><del>那胡僧，段老七认得他也不过两个多月。</del></td><td class="empty"></td></tr>
+<tr><td class="a"><del>去年腊月大军东出，走到黄河边上，郭子仪收下了这个人，从此留在帐下看路。郭公为什么留他，段老七是知道的，那天他就在坡上，前前后后看得清清楚楚。只是这事说来话长，营里有人问起，他向来懒得讲。</del></td><td class="empty"></td></tr>
+<tr><td class="a"><del>这两个多月里，段老七跟这胡僧一起走过的路，比跟营里许多老兄弟一辈子走的还多。郭子仪叫胡僧看路，胡僧每天天不亮就出营，走在大军前头，看水源，看渡口，看哪处山口能藏伏兵，哪处村子还有人烟。郭子仪不放心他一个人走，常叫段老七带几骑跟着。他们一起在雪窝子里趴过半夜，一起啃过冻得像石头一样的干饼，有一回在河曲边上撞见叛军的哨骑，还一起被人家追着跑了二十里地。胡僧话少，汉话说得慢，一个字一个字地往外咬，像是生怕咬错了；段老七平日在营里是个嗓门大的，跟他在一块儿，倒也常常半天不说一句，并不觉得闷。</del></td><td class="empty"></td></tr>
+<tr><td class="a"><del>段老七记得最清楚的，就是河曲那一回。那天他们五骑出去探一条小路，在一个山坳里撞见了叛军的哨骑，对方二十多骑，掉头就追。胡僧骑在最后，一路上不慌不忙，几次回头看追兵，看完了又看两边的山势。跑到一处岔口，他忽然拨马往左，钻进了一条又窄又陡的沟。段老七在后头心里直骂娘，以为这胡僧昏了头，等跟着进去才明白：那沟底下是一片冻实了的河滩，唐军的马都钉了冰掌，叛军的马没有。追兵进了沟，马蹄在冰上乱滑，一连摔倒了好几匹，再也追不上来。回营的路上，段老七问他怎么知道叛军的马没钉掌，胡僧说，早上看过他们留下的蹄印。段老七那天才算明白过来，郭公叫这个人&quot;看路&quot;，看的不只是路。
+
+营里关于这胡僧的说法很多。有人说他会妖法，有人说他在西边当过兵、杀过人，杀怕了才做的和尚，还有人说他根本不是什么和尚，是大食国派来的细作。段老七一句也不信。细作他见过不止一个，细作的眼睛不是这样的。
+
+只是两个人在外头处了这么久，段老七却从没去过他的家。大军回城以后，胡僧回了城西的住处，段老七回了营房，一个在城这头，一个在城那头。今天，算是头一回登门。</del></td><td class="b"><ins>走到城西坊口，两个巡街兵卒认得他，一个笑道：&quot;七哥，这么晚了还往胡坊里钻，莫不是去寻那个会妖法的胡僧？&quot;另一个道：&quot;什么妖法！我听说那人在西边当过兵，杀人杀怕了，这才出的家。&quot;先一个压低了嗓子道：&quot;我可听人说，他压根不是和尚，是大食国派来的细作。&quot;段老七瞪起眼来骂道：&quot;放你娘的屁！细作老子亲手拿过不止一个，细作的眼睛不是那个样子。再嚼这舌头，仔细你们的皮！&quot;两个兵卒伸了伸舌头，抱着槊杆走开了。</ins></td></tr>
+<tr><td class="a"><del>城西有一片</del>胡人<del>聚居的坊子</del>，房<del>子</del>低矮，院墙是黄土夯<del>的</del>，墙头<del>上长</del>着去年<del>秋天留下</del>的枯草，在风里簌簌地抖。坊子尽头<del>有</del>一座小寺，门口没有匾额，只<del>在</del>门楣上刻着一个十字，<del>十字的</del>四个头都是圆的，像四片叶子。城里人管它叫波斯寺，也有<del>人</del>叫<del>它</del>胡寺。寺里<del>的</del>人自己<del>怎么</del>叫它，段老七听胡僧说过一回，没<del>有</del>记住。</td><td class="b"><ins>坊里住的多是</ins>胡人，房<ins>舍</ins>低矮，院墙是黄土夯<ins>就</ins>，墙头<ins>留</ins>着去年的枯草，在风里簌簌地抖。坊子尽头一座小寺，门口没有匾额，只门楣上刻着一个十字，四个头都是圆的，像四片叶子。城里人管它叫波斯寺，也有叫胡寺<ins>的</ins>。寺里人自己叫它<ins>什么</ins>，段老七听胡僧说过一回，没记住。</td></tr>
+<tr><td class="a">胡僧住在寺东<del>边的</del>一个偏院里。<del>
+
+</del>段老七走到院门口<del>时</del>，天已<del>经擦</del>黑<del>了</del>。门缝里<del>透</del>出一线灯光，<del>还</del>飘出一股羊汤<del>的</del>香<del>味</del>，<del>混</del>着萝卜和胡椒<del>的气</del>味，在冷风里<del>格</del>外勾人。他抬手<del>敲</del>了两下<del>门</del>。</td><td class="b">胡僧住在寺东一个偏院里。段老七走到院门口，天已黑<ins>透</ins>。门缝里<ins>漏</ins>出一线灯光，飘出一股羊汤香<ins>气</ins>，<ins>夹</ins>着萝卜和胡椒味<ins>道</ins>，在冷风里<ins>分</ins>外勾人。他<ins>肚里咕的一响，这才记起自己还没吃晚饭，</ins>抬手<ins>在门上拍</ins>了两下。</td></tr>
+<tr><td class="a">开门的正是胡僧<del>本</del>人<del>。
+
+他个子</del>不高，比段老七还矮半个头，肩膀却宽，<del>站在</del>门口<del>几乎把</del>门框<del>塞满了</del>。头发剪得<del>很</del>短，贴着头皮，<del>胡子</del>也修得<del>短</del>，两颊上<del>有</del>风吹<del>出来的</del>红<del>。他的眼睛是褐色的，</del>眼窝很深，看人<del>的</del>时<del>候</del>不躲闪，也不逼人。身上<del>穿</del>一件洗得发白<del>的灰袍子</del>，袖口挽到小臂，手里还捏着一双筷子。</td><td class="b">开门的正是胡僧<ins>。这</ins>人<ins>三十上下年纪，身材</ins>不高，比段老七还矮半个头，肩膀却<ins>极</ins>宽，<ins>往</ins>门口<ins>一站，将</ins>门框<ins>堵得严严实实</ins>。头发剪得<ins>极</ins>短，贴着头皮，<ins>颏下短须</ins>也修得<ins>齐整</ins>，两颊<ins>给塞</ins>上<ins>的</ins>风吹<ins>得发</ins>红<ins>；</ins>眼窝很深，<ins>一双褐色眼睛，</ins>看人时不躲<ins>不</ins>闪，<ins>却</ins>也不逼人。身上一件<ins>灰布袍子</ins>洗得发白，袖口挽到小臂，手里还捏着一双筷子。</td></tr>
+<tr><td class="a">他<del>看</del>见段老七，<del>有些意外</del>，随即让开<del>了门</del>：&quot;段老七？外头冷，先进来。&quot;<del>
+
+</del>&quot;不进去了，不进去了。&quot;<del>段老七抱了抱拳，</del>嘴<del>上</del>这么说，脚<del>却已经</del>跨过了门槛，&quot;郭公叫你过去一趟，<del>说</del>有件差事交代。也不急，叫你吃过<del>了</del>饭再去，二更以前到就<del>行</del>。&quot;<del>
+
+</del>&quot;那正好，饭刚上桌<del>。&quot;胡僧说</del>，<del>&quot;</del>你也一起吃一口。&quot;<del>
+
+</del>段老七本<del>想</del>说<del>自己</del>在营里吃过了，可<del>是</del>羊汤<del>的</del>香<del>味</del>一阵<del>一</del>阵往<del>他</del>鼻子里钻，屋里<del>的</del>灯<del>光</del>又暖，话到嘴边，<del>便</del>成了：&quot;那我可就不客气<del>了</del>。&quot;</td><td class="b">他见<ins>是</ins>段老七，<ins>微微一怔</ins>，随即<ins>侧身</ins>让开<ins>，说道</ins>：&quot;段老七？外头冷，先进来。&quot;<ins>段老七抱了抱拳，笑着说：</ins>&quot;<ins>认得你两个多月，雪窝子也一同趴过，你家的门朝哪边开，我今日才算摸着。</ins>不进去了，不进去了<ins>，传一句话便走</ins>。&quot;嘴<ins>里</ins>这么说，<ins>一只</ins>脚<ins>早</ins>跨过了门槛，&quot;郭公叫你过去一趟，有件差事交代。也不急，叫你吃过饭再去，二更以前到就<ins>成</ins>。&quot;<ins>胡僧说：</ins>&quot;那正好，饭刚上桌，你也一起吃一口。&quot;段老七本<ins>待</ins>说在营里吃过了，可<ins>那</ins>羊汤香<ins>气</ins>一阵阵往鼻子里钻，屋里灯<ins>火</ins>又暖，话到嘴边，<ins>不知怎的变</ins>成了：&quot;那我可就不客气<ins>啦</ins>。&quot;</td></tr>
+<tr><td class="a">屋子很小<del>。</del>一张矮桌，两张坐席，一个火盆，<del>火</del>盆里<del>的</del>炭<del>烧得</del>正旺。西墙上挂<del>着</del>一面小圆盾，盾<del>牌</del>下<del>面</del>钉着两根木橛<del>子</del>，一根<del>上</del>挂<del>着</del>一柄弯刀，一根<del>上</del>挂<del>着</del>一柄短锤。那短锤段老七见过，锤头不过拳头大小，铁铸<del>的</del>，上<del>面</del>錾着一道<del>一</del>道<del>的</del>细槽。墙角立<del>着</del>一张弓，弓弦卸了，卷成一团挂在弓梢<del>上</del>。</td><td class="b">屋子很小<ins>，</ins>一张矮桌，两张坐席，一个火盆，盆里炭<ins>火</ins>正旺。西墙上挂一面小圆盾，盾下钉着两根木橛，一根挂一柄弯刀，一根挂一柄短锤。那短锤段老七<ins>是</ins>见<ins>识</ins>过<ins>的</ins>，锤头不过拳头大小，<ins>生</ins>铁铸<ins>就</ins>，上<ins>头</ins>錾着一道道细槽。墙角立一张弓，弓弦卸了<ins>下来</ins>，卷成一团挂在弓梢。</td></tr>
+<tr><td class="a">东墙上却干干净净，<del>什么家伙</del>也没<del>挂</del>，只<del>在</del>正当中钉着一块小木板，<del>木</del>板上立着一个铜十字。</td><td class="b">东墙上却干干净净，<ins>一件兵器</ins>也没<ins>有</ins>，只正当中钉着一块小木板，板上立着一个铜十字。</td></tr>
+<tr><td class="a">段老七不由得多看了两眼。那十字<del>不大，</del>一尺来高，铜已<del>经</del>磨得发亮，四个头都是圆的，跟寺门上刻的一<del>个</del>样<del>子</del>，每个圆头上还缀着三粒小铜珠。古怪的是十字底下：托着它的不是座子，是一朵莲花<del>。</del>莲瓣一层压着一层，瓣尖微微<del>往</del>外翻<del>，刻得很细</del>，连瓣上<del>的</del>筋都<del>看得</del>出来；莲花底下又是一团卷<del>卷的</del>云。<del>
+
+</del>莲花段老七<del>是</del>见得多了<del>。</del>灵州城里的佛寺，殿上<del>的</del>菩萨个个坐在莲花上，庙门口卖香的老婆子，篮子上<del>都</del>绣<del>着</del>莲花。可是莲花上头不<del>托</del>菩萨，托着一个十字，他活了四十多年，还是头一回<del>看</del>见。他心里嘀咕<del>，</del>这胡僧的菩萨，莫非<del>就</del>是这么一个十字？<del>又</del>一想，人家屋里供的东西，不好盯着<del>看</del>，便<del>把</del>眼<del>睛</del>挪开了。</td><td class="b">段老七不由得多看了两眼。那十字一尺来高，铜已磨得发亮，四个头都是圆的，跟寺门上刻的一<ins>般模</ins>样，每个圆头上还缀着三粒小铜珠。古怪的是十字底下：托着它的不是座子，<ins>却</ins>是一朵莲花<ins>，</ins>莲瓣一层压着一层，瓣尖微微外翻，连瓣上筋<ins>络</ins>都<ins>刻了</ins>出来；莲花底下又是一团卷云。莲花段老七见得多了<ins>，</ins>灵州城里的佛寺，殿上菩萨个个坐在莲花上，庙门口卖香的老婆子，篮子上绣<ins>的也是</ins>莲花。可是莲花上头不<ins>坐</ins>菩萨，<ins>却</ins>托着一个十字，他活了四十多年，还是头一回<ins>瞧</ins>见。他心里嘀咕<ins>：</ins>这胡僧的菩萨，莫非<ins>便</ins>是这么一个十字？<ins>转念</ins>一想，人家屋里供的东西，不好盯着<ins>瞧</ins>，便<ins>将</ins>眼<ins>光</ins>挪开了。</td></tr>
+<tr><td class="a">桌上一盆羊汤，一碟胡饼，一碟切得极细的生姜丝，两只碗，两双筷子。<del>
+
+</del>桌边坐着<del>一</del>个男孩，十岁上下，身子瘦，脸<del>很</del>白，一双眼睛又黑又<del>大</del>。他见有生人进来，连忙<del>站</del>起身，<del>冲</del>段老七规规矩矩<del>地</del>行了一<del>个</del>礼。<del>那</del>礼<del>行得</del>端端正正，是唐人<del>的</del>礼，不是胡人的<del>礼</del>。</td><td class="b">桌上一盆羊汤，一碟胡饼，一碟切得极细的生姜丝，两只碗，两双筷子。桌边坐着个男孩，十岁上下，身子瘦<ins>弱</ins>，脸<ins>色极</ins>白，一双眼睛<ins>却</ins>又黑又<ins>亮</ins>。他见有生人进来，连忙起身，<ins>向</ins>段老七规规矩矩行了一礼。<ins>这一</ins>礼端端正正，是唐人礼<ins>数</ins>，不是胡人的。</td></tr>
+<tr><td class="a">&quot;这是我儿子，<del>&quot;胡僧说，&quot;</del>叫景净。景净，这是段叔，跟着郭公的。&quot;<del>
+
+&quot;坐，坐，坐。&quot;</del>段老七连连摆手，&quot;我一个跑腿的大老粗，当不起这么大的礼<del>，</del>你这一拜，我倒不知<del>道</del>手脚往哪里放了。&quot;</td><td class="b"><ins>胡僧说：</ins>&quot;这是我儿子，叫景净。景净，这是段叔，跟着郭公的。&quot;段老七连连摆手，<ins>说：</ins>&quot;<ins>坐，坐，坐！</ins>我一个跑腿的大老粗，当不起这么大的礼<ins>。</ins>你这一拜，我倒不知手脚往哪里放了。&quot;</td></tr>
+<tr><td class="a">胡僧从柜<del>子</del>里又取出一只碗、一双筷子，盛了满满一碗汤<del>，</del>放在段老七面前，又推过<del>去</del>一张胡饼。他自己在原处坐下，却<del>没有马上</del>动筷<del>子。他</del>转过身去，面朝东墙<del>上</del>那个十字，<del>把</del>两<del>只</del>手合在胸前，低下头，<del>嘴里</del>念了几句话。那话段老七一句也听不懂，咕噜咕噜的，倒像山涧里的水在石<del>头</del>缝间流。念完了，他<del>用</del>右手在额头、胸口和左右两肩各点<del>了</del>一下，这才回过身来<del>，</del>拿起筷子。<del>
+
+</del>男孩也照<del>着</del>做了一遍，<del>做得</del>又快又熟，显是做惯了的。</td><td class="b">胡僧从柜里又取出一只碗、一双筷子，盛了满满一碗汤放在段老七面前，又推过一张胡饼。他自己在原处坐下，却<ins>不忙</ins>动筷<ins>，</ins>转过身去，面朝东墙那个十字，两手合在胸前，低下头，<ins>口中</ins>念了几句话。那话段老七一句也听不懂，咕噜咕噜的，倒像山涧里的水在石缝间流。念完了，他<ins>伸</ins>右手在额头、胸口和左右两肩各点一下，这才回过身来拿起筷子。男孩也照<ins>样</ins>做了一遍，又快又熟，显是做惯了的。</td></tr>
+<tr><td class="a">段老七端着碗，一时不<del>知道</del>自己是不是也该跟着点一点。<del>他</del>想了想，终究没<del>有</del>点，低头喝了一大口汤。汤烫<del>得很</del>，<del>也</del>咸得<del>很</del>，羊肉炖得稀烂，萝卜吸饱了汤汁，入口<del>就</del>化。<del>
+
+&quot;好汤！&quot;</del>他咂了咂嘴，&quot;营里伙夫要<del>是</del>有这<del>个</del>手艺，弟兄们<del>打仗</del>都能多砍两<del>个</del>脑袋。&quot;<del>
+
+</del>&quot;是寺里的长老炖的。<del>&quot;胡僧说，&quot;</del>他会做饭，我不会。我做的汤，景净喝一口就不肯喝第二口。&quot;<del>
+
+</del>男孩在<del>一</del>旁小声说：&quot;阿爷做的汤是苦的。&quot;</td><td class="b">段老七端着碗，一时<ins>拿</ins>不<ins>准</ins>自己是不是也该跟着点一点。想了<ins>一</ins>想，终究没点，低头喝了一大口汤。<ins>那</ins>汤<ins>滚</ins>烫，咸得<ins>也够劲</ins>，羊肉炖得稀烂，萝卜吸饱了汤汁，入口<ins>便</ins>化。他咂了咂嘴，<ins>大声说：</ins>&quot;<ins>好汤！</ins>营里伙夫要有这手艺，弟兄们<ins>上阵</ins>都能多砍两<ins>颗</ins>脑袋。&quot;<ins>胡僧说：</ins>&quot;<ins>这</ins>是寺里的长老炖的。他会做饭，我不会。我做的汤，景净喝一口<ins>，</ins>就不肯喝第二口。&quot;男孩在旁小声说：&quot;阿爷做的汤是苦的。&quot;</td></tr>
+<tr><td class="a">三<del>个</del>人吃了一会<del>儿</del>。<del>
+
+</del>段老七一面吃，一面打量这父子<del>俩</del>。胡僧<del>给儿子</del>夹了一块萝卜<del>，</del>放进<del>他</del>碗里，说：&quot;萝卜也吃了，别光挑肉。&quot;男孩看看萝卜，又看看父亲，到底还是吃了。胡僧又夹<del>了</del>一块肉，男孩这回自己伸出碗去接。</td><td class="b">三人吃了一会。段老七一面吃，一面打量这父子<ins>两个</ins>。胡僧夹了一块萝卜放进<ins>儿子</ins>碗里，说<ins>道</ins>：&quot;萝卜也吃了，别光挑肉。&quot;男孩看看萝卜，又看看父亲，到底还是吃了。胡僧又夹<ins>起</ins>一块肉，男孩这回<ins>不等他送过来，</ins>自己伸出碗去接。</td></tr>
+<tr><td class="a">段老七<del>心</del>里忽然一<del>动，想起了自己的</del>儿子<del>。那孩子要是</del>还活着，今年<del>也</del>该有这么<del>大</del>了。他低下头去，又喝了一口汤，汤<del>有点</del>太烫，烫得他眼睛发酸。</td><td class="b">段老七<ins>瞧着，手</ins>里<ins>那张饼</ins>忽然<ins>忘了往嘴里送。他从前也有过</ins>一<ins>个</ins>儿子<ins>，若</ins>还活着，今年该有这么<ins>高</ins>了。他低下头去，又喝了一<ins>大</ins>口汤，汤太烫，烫得他眼睛发酸。</td></tr>
+<tr><td class="empty"></td><td class="b"><ins>过了一会，他抹了抹嘴，向男孩说道：&quot;景净，段叔头一回登门，两手空空，连块饧糖也没给你带，白喝你家一碗好汤，心里过意不去。没有别的还席，讲一段你阿爷在外头的事，给你下饭，好不好？&quot;男孩看了父亲一眼，点了点头。段老七问：&quot;你阿爷这两个多月在外头做些什么，回来跟你说过没有？&quot;男孩说：&quot;阿爷只说，是替郭公看路。&quot;</ins></td></tr>
+<tr><td class="empty"></td><td class="b"><ins>段老七一拍大腿，说：&quot;看路！亏他说得这般轻巧。你当看路便是骑在马上东张西望么？我告诉你，几万人马出了灵州，明日往哪里走，在哪里饮马，哪一处山口藏得下伏兵，哪一处村子还有人烟，全凭走在最前头的人一双眼睛。这一趟咱们拔了静边军，在河曲杀得叛将高秀岩丢盔弃甲，又将云中城围得铁桶也似，大军一路上没吃过一回埋伏的亏，凭的是什么？去年腊月郭公在黄河边上收下你阿爷，自那日起，他每日天不亮便出营，大军还没埋锅，他已走出去三十里了。郭公不放心他独个儿走，常叫我带几骑跟着。我跟你阿爷在雪窝子里一同趴过半夜，一同啃过冻得石头也似的干饼，那饼子，嘿，砸得死狗。&quot;男孩睁大了眼睛，转头去看父亲。胡僧说：&quot;饼是硬，可没有那么硬。&quot;</ins></td></tr>
+<tr><td class="empty"></td><td class="b"><ins>段老七只作没听见，喝了口汤润润嗓子，说道：&quot;这还不算什么。叫我段老七打心里服气的，是河曲那一回。那日我们五骑出去探一条小路，在山坳里迎面撞上叛军哨骑，对面黑压压的，少说也有四五十骑……&quot;胡僧说：&quot;是二十三骑，我数过。&quot;段老七说：&quot;二十三骑便二十三骑！二十三骑还少么？咱们才五个！人家发一声喊，直追下来，咱们拨马便逃。你阿爷落在最后，不慌不忙，跑几步，回头瞧一瞧追兵，又瞧一瞧两边的山，倒像是在集上挑牲口。奔到一处岔口，他忽然一带马，向左钻进了一条沟。那沟又窄又陡，怎么瞧都是条死路。我跟在后头，肚里将他祖宗八代都骂遍了……&quot;说到这里，猛地省起人家的儿子便坐在眼前，这祖宗八代，原也是这孩子的祖宗八代，忙说：&quot;咳，那是段叔一时情急，作不得数，你别往心里去。&quot;男孩抿着嘴，说：&quot;后来呢？&quot;</ins></td></tr>
+<tr><td class="empty"></td><td class="b"><ins>段老七说：&quot;后来？进了沟我才明白。沟底是一片冻实了的河滩，光溜溜全是冰。咱们朔方军的马，蹄上都钉着冰掌，叛军的马没有。追兵一进沟，马蹄子在冰上乱滑，人仰马翻，摔作一堆，叫爷叫娘，哪里还追得上？咱们五个人，连一根马毛也没少。&quot;男孩&quot;啊&quot;的一声，两眼放光。段老七又说：&quot;回营路上我问你阿爷：&#x27;你怎知他们的马没钉掌？&#x27;他说，早上出营的时候，看过他们留在雪里的蹄印，印子是光的。我又问：&#x27;沟底下有冰，你又怎么知道？&#x27;他说，那条沟他前天一个人走过一趟。&quot;他两手一摊，&quot;你听听！我当了二十年兵，只晓得跟着马屁股跑。你阿爷倒好，人家的马蹄印，脚底下的冰，早两天便都装在肚里了。我这才明白，郭公叫他&#x27;看路&#x27;，看的原不只是路。回营我便一五一十禀了郭公，郭公捋着胡子，半晌说了一句：&#x27;这个人，我没有看错。&#x27;&quot;</ins></td></tr>
+<tr><td class="empty"></td><td class="b"><ins>胡僧一直低头喝汤，这时才抬起头来，说道：&quot;那天是侥幸。沟底的冰若是薄上一分，摔的便是我们。&quot;段老七笑着说：&quot;你这人！人家当着你儿子夸你，你倒一句一句往回拆。夸人哪有不添些油盐的？&quot;男孩望着父亲，小声说：&quot;阿爷回来，一句也没说过。&quot;胡僧说：&quot;没有什么好说的。路走通了，人都回来了，就是了。&quot;</ins></td></tr>
+<tr><td class="a"><del>过</del>了<del>一会儿</del>，<del>他找了句话</del>说：&quot;你们爷儿俩在家里，平<del>常</del>也说唐话？&quot;<del>
+
+</del>&quot;<del>在</del>饭桌上说唐话。<del>&quot;胡僧说，&quot;</del>别的时候，他说什么都<del>行</del>，饭桌上这一会<del>儿</del>，只说唐话。&quot;<del>
+
+</del>段老七有些纳闷，又不好问。胡僧却自己说了下去，说得很慢：&quot;他生在长安，往后也要在唐人中间过日子。唐话要是说不好，人家一<del>张嘴就</del>知道他是胡人的孩子，要吃亏。我想叫他说得比唐人还好。&quot;</td><td class="b"><ins>段老七向男孩挤</ins>了<ins>挤眼</ins>，说：&quot;<ins>瞧见没有？你阿爷便是这个脾气。说话也是，一个字一个字往外咬，像是生怕咬着舌头。倒是你这孩子，一口唐话比他利索得多。</ins>你们爷儿俩在家里，平<ins>日</ins>也说唐话？&quot;<ins>胡僧说：</ins>&quot;饭桌上说唐话。别的时候，他说什么<ins>话</ins>都<ins>成</ins>，饭桌上这一会，只说唐话。&quot;段老七有些纳闷，又不好<ins>多</ins>问。胡僧却自己说了下去，说得很慢：&quot;他生在长安，往后也要在唐人中间过日子。唐话要是说不好，人家一<ins>听便</ins>知道他是胡人的孩子，要吃亏<ins>的</ins>。我想叫他说得比唐人还好。&quot;</td></tr>
+<tr><td class="a">男孩低着头，嘀咕了一句，声音不大，可也没<del>有</del>存心压低：&quot;我的唐话本来就比阿爷说得好。饭桌上说唐话，是阿爷自己要练。&quot;</td><td class="b">男孩低着头，嘀咕了一句，声音不大，可也没存心压低：&quot;我的唐话本来就比阿爷说得好。饭桌上说唐话，是阿爷自己要练。&quot;</td></tr>
+<tr><td class="a">胡僧看了他一眼，脸上<del>的</del>神色<del>没有</del>变，只<del>是</del>筷子在碗沿上停了一停。<del>
+
+</del>段老七这<del>回</del>实在<del>没</del>忍住，&quot;哈&quot;的一声笑了出来。他一笑，<del>脸上</del>那道<del>从左眉骨斜斜划到嘴角的</del>刀疤便扯着半边脸动，另外半边却不动，<del>看</del>上去有几分吓人。男孩抬头看<del>了</del>他一眼，赶紧又低下头，嘴角却也悄悄翘了起来。<del>
+
+</del>胡僧没有笑，只<del>把</del>那碟姜丝往儿子那边推了推。</td><td class="b">胡僧看了他一眼，脸上神色<ins>不</ins>变，只筷子在碗沿上停了一停。段老七这<ins>一下</ins>实在忍<ins>不</ins>住，&quot;哈&quot;的一声笑了出来。他一笑，那道刀疤便扯着半边脸动，另外半边却不动，<ins>瞧</ins>上去有几分吓人。男孩抬头看他一眼，赶紧又低下头<ins>去</ins>，嘴角却也悄悄翘了起来。胡僧没有笑，只<ins>将</ins>那碟姜丝往儿子那边推了推。</td></tr>
+<tr><td class="empty"></td><td class="b"><ins>笑了一阵，段老七放低了嗓门，转向胡僧说：&quot;说句正经的。今晚郭公叫你去，为的什么差事，他没说，我也不敢问，不过我先给你透个底。云中眼看便要下了，偏生朝廷一道敕书，叫解围回师，添足了兵马再往东去，弟兄们憋了一肚子火，郭公脸上却瞧不出半点动静。只是这些天他议完了事，便独个儿到廊下站着，望着东边，一站便是小半个时辰。我跟了他十几年，旁的不懂，只懂一样：郭公眼睛望着哪里，心里便在想哪里。今晚他站着站着，忽然问了我一句井陉的道。我哪里答得上？只听河东来的弟兄说过，那道窄得两匹马并不开。他&#x27;嗯&#x27;了一声，回头便叫我来寻你。&quot;</ins></td></tr>
+<tr><td class="empty"></td><td class="b"><ins>胡僧说：&quot;井陉我没有走过，只听太原来的商人说起过。&quot;段老七说：&quot;听人说过，也强似我两眼一抹黑。你路上先在肚里盘算盘算，知道的便说知道，不知道的便说不知道，郭公最烦人不懂装懂。&quot;胡僧点了点头，说：&quot;多谢你。&quot;说了这一句，眼光却往灯台那边一溜。</ins></td></tr>
+<tr><td class="a">段老七这<del>时</del>才留意到，灯台底下压着一封信。<del>
+
+那</del>信是<del>用一种</del>黄褐色<del>的</del>皮纸写<del>的</del>，叠成长长<del>的</del>一条，拿细绳捆着，绳结上封了一块黑<del>色的</del>蜡。蜡上压着一个印，<del>印的</del>花纹在灯影里看不分明，只<del>看得</del>见边上绕着一圈弯弯曲曲的字，不是汉字，也不是他见过的突厥字、回纥字。</td><td class="b">段老七<ins>顺着瞧去，</ins>这才留意到，灯台底下压着一封信。信是黄褐色皮纸<ins>所</ins>写，叠成长长一条，拿细绳捆着，绳结上封了一块黑蜡。蜡上压着一个印，花纹在灯影里看不分明，只见边上绕着一圈弯弯曲曲的字，不是汉字，也不是他见过的突厥字、回纥字。</td></tr>
+<tr><td class="empty"></td><td class="b"><ins>信还没有拆。</ins></td></tr>
+<tr><td class="a"><del>信还没有拆。</del></td><td class="empty"></td></tr>
+<tr><td class="a"><del>吃饭的工夫，段老七看见胡僧的眼睛往那封信上瞟了两回，每回都只看一眼，便移开了。</del></td><td class="empty"></td></tr>
+<tr><td class="a">&quot;西边来的？&quot;<del>段老七问。
+
+</del>&quot;昨天跟着商队到的。&quot;<del>
+
+</del>&quot;<del>那怎么不拆开看看？</del>走了这么远的路才到<del>。</del>&quot;<del>
+
+</del>胡僧停了一停，说：&quot;吃完饭再拆。&quot;</td><td class="b"><ins>他问：</ins>&quot;西边来的？&quot;<ins>胡僧说：</ins>&quot;昨天跟着商队到的。&quot;<ins>段老七说：</ins>&quot;走了这么远的路才到<ins>，怎么不拆开瞧瞧？</ins>&quot;胡僧停了一停，说：&quot;吃完<ins>了</ins>饭再拆。&quot;</td></tr>
+<tr><td class="a">段老七&quot;哦&quot;了一声，不再多问。他起先<del>以为</del>这胡僧是个讲究人，吃饭<del>就</del>是吃饭，看信<del>就</del>是看信；可看<del>他一回一回地瞟那封信，瞟</del>一眼<del>就把眼睛挪</del>开，又不像是讲究。段老七在军中见过不少人收家信，有的抢过来<del>就</del>拆，有的揣在怀里好几天不敢拆。这胡僧是后一种。</td><td class="b">段老七&quot;哦&quot;了一声，不再多问。他起先<ins>只道</ins>这胡僧是个讲究人，吃饭<ins>便</ins>是吃饭，看信<ins>便</ins>是看信；可<ins>是接下去吃饭的工夫，见他眼光又往那信上瞟了两回，每回只</ins>看一眼<ins>，便移了</ins>开<ins>去</ins>，又不像是讲究。段老七在军中见过不少人收家信，有的抢过来<ins>便</ins>拆，有的揣在怀里好几天不敢拆。这胡僧是后一种。</td></tr>
+<tr><td class="a">男孩也朝那<del>封</del>信看了一眼，看得比他父亲久<del>一</del>些。</td><td class="b">男孩也朝那信看了一眼，看得比他父亲久些。</td></tr>
+<tr><td class="a"><del>汤喝到</del>一<del>半</del>，屋里忽然&quot;噗&quot;的一<del>声</del>。</td><td class="b"><ins>又吃了</ins>一<ins>会</ins>，屋里忽然&quot;噗&quot;的一<ins>响</ins>。</td></tr>
+<tr><td class="a"><del>声音</del>不大，闷闷的，短短的，可是屋子太小，桌子太近，三个人谁都听得清清楚楚。<del>
+
+</del>男孩僵<del>在那里</del>，<del>手里的</del>筷子悬在半空，一张白脸从额头<del>一</del>直红到<del>了</del>耳<del>朵</del>根，红得发亮。他眼<del>睛</del>盯<del>着</del>碗里的汤，一动也不敢动，仿佛只要不动，<del>刚</del>才那一声便没<del>有</del>响过。</td><td class="b"><ins>这一响</ins>不大，闷闷的，短短的，可是屋子太小，桌子太近，三个人谁都听得清清楚楚。男孩<ins>登时</ins>僵<ins>住</ins>，筷子悬在半空，一张白脸从额头直红到耳根，红得发亮。他<ins>两</ins>眼<ins>死死</ins>盯<ins>住</ins>碗里的汤，一动也不敢动，仿佛只要不动，<ins>方</ins>才那一声便<ins>算</ins>没响过。</td></tr>
+<tr><td class="a">段老七<del>愣了</del>一愣，随即一拍大腿，哈哈大笑<del>起来</del>，笑得碗里的汤都<del>晃</del>了出来：&quot;好小子！我说怎么桌子底下打了个闷雷！你这一声，闷是闷了<del>点</del>，底气倒足，赶明儿到营里擂鼓去，比那些吃了饭没力气的兵还强！&quot;</td><td class="b">段老七一愣，随即一拍大腿，哈哈大笑，笑得碗里的汤都<ins>泼</ins>了出来：&quot;好小子！我说怎么桌子底下打了个闷雷！你这一声，闷是闷了<ins>些</ins>，底气倒足，赶明儿到营里擂鼓去，比那些吃了饭没力气的兵还强！&quot;</td></tr>
+<tr><td class="a">男孩<del>的</del>脸红得更厉害了，眼眶里汪起了泪，低着头，声音细得像蚊子哼：&quot;阿爷，丢人。&quot;</td><td class="b">男孩脸红得更厉害了，眼眶里汪起了泪，低着头，声音细得像蚊子哼：&quot;阿爷，丢人。&quot;</td></tr>
+<tr><td class="a">胡僧放下<del>了</del>筷子<del>。他没有</del>看段老七，只看着儿子，问：&quot;你昨夜是不是又偷喝凉水了？&quot;<del>
+
+</del>男孩不答，过了好一会<del>儿</del>，才极轻地点了一下头。<del>
+
+</del>&quot;那就是了。凉水喝下去，肚子里闹，闹出气来，放出来<del>就</del>好了。这是肚子的事，又不是你存心的。&quot;<del>胡僧</del>说着<del>，把</del>那碟姜丝推到儿子碗边，&quot;吃几根姜，暖一暖。往后夜里渴了，叫我起来给你烧水，别自己<del>去</del>缸里舀。&quot;他顿了一顿，又说<del>，</del>&quot;你放了，就是放了，没有赖到别人身上，这有什么丢人的<del>。</del>丢人的是谎，不是气。&quot;</td><td class="b">胡僧放下筷子<ins>，不</ins>看段老七，只看着儿子，问：&quot;你昨夜是不是又偷喝凉水了？&quot;男孩不答，过了好一会，才极轻地点了一下头。<ins>胡僧说：</ins>&quot;那就是了。凉水喝下去，肚子里<ins>要</ins>闹，闹出气来，放出来<ins>便</ins>好了。这是肚子的事，又不是你存心的。&quot;说着<ins>将</ins>那碟姜丝推到儿子碗边，&quot;吃几根姜，暖一暖。往后夜里渴了，叫我起来给你烧水，别自己<ins>到</ins>缸里<ins>去</ins>舀。&quot;他顿了一顿，又说<ins>：</ins>&quot;你放了，就是放了，没有赖到别人身上，这有什么丢人的<ins>？</ins>丢人的是谎，不是气。&quot;</td></tr>
+<tr><td class="a">他说得很慢，跟<del>他</del>平日说话一样。男孩夹了一筷子姜丝塞进嘴里，<del>大概</del>是辣着了，吸了一口凉气，眼泪倒给辣回去<del>了</del>。</td><td class="b">他说得很慢，跟平日说话一<ins>个</ins>样。男孩夹了一筷子姜丝塞进嘴里，<ins>想</ins>是辣着了，<ins>嘶地</ins>吸了一口凉气，眼泪倒给辣<ins>了</ins>回去。</td></tr>
+<tr><td class="a">段老七捧着碗，在心里<del>把</del>这句话又念了一遍。丢人的是谎，不是气。他<del>觉得这话</del>有<del>点意思</del>，<del>细想起来</del>，又<del>说</del>不出<del>到底是什么意思，只觉得这胡僧说话，跟营里那些人不一样</del>。</td><td class="b">段老七捧着碗，在心里<ins>将</ins>这句话又念了一遍。丢人的是谎，不是气。<ins>方才那&quot;四五十骑&quot;出口还不到一顿饭工夫，</ins>他<ins>一张黑脸竟微微</ins>有<ins>些发热</ins>，<ins>幸而脸黑</ins>，又<ins>有那道疤挡着，谁也瞧</ins>不出<ins>来</ins>。</td></tr>
+<tr><td class="a">男孩<del>还是</del>低着头，耳朵还红着。<del>
+
+</del>段老七<del>把</del>碗放<del>下</del>，<del>抹了</del>一<del>把嘴，清了清嗓子</del>，摆出一副要讲<del>正经</del>学问的<del>样子来</del>：&quot;景净，你阿爷说得在理。不过段叔再教你一<del>样</del>，<del>这事</del>是有个文雅叫法的。&quot;<del>
+
+</del>男孩忍不住抬起头来。</td><td class="b">男孩<ins>仍</ins>低着头，<ins>两只</ins>耳朵还红着。段老七<ins>将</ins>碗<ins>一</ins>放，<ins>咳嗽</ins>一<ins>声</ins>，摆出一副要讲<ins>大</ins>学问的<ins>架势，说道</ins>：&quot;景净，你阿爷说得在理。不过段叔再教你一<ins>个乖：这回事</ins>，是有个文雅叫法的。&quot;男孩忍不住抬起头来。</td></tr>
+<tr><td class="a">&quot;早<del>些</del>年<del>，</del>营里来过一个读书人，是从长安下来的，在幕府里<del>给</del>人写文书。那人肚<del>子</del>不<del>好</del>，跟你一<del>样</del>，三天两头地放<del>，</del>可人家放了不说放了，<del>说是</del>&#x27;出虚恭&#x27;。&quot;<del>段老七</del>一字一顿，说得字正腔圆，&quot;出——虚——恭。我问他什么叫出虚恭，他说，出恭是<del>要去</del>茅厕，虚恭<del>嘛</del>，<del>就</del>是跑了一趟<del>空的</del>，只有声儿，没有货。那读书人在营里<del>待</del>了大半年，讲过的书一句<del>我也</del>没记住，<del>就</del>这三个字，记到<del>了</del>今<del>天</del>。&quot;</td><td class="b"><ins>段老七说：</ins>&quot;早<ins>几</ins>年营里来过一个读书人，是从长安下来的，在幕府里<ins>替</ins>人写文书。那人肚<ins>肠</ins>不<ins>济</ins>，跟你一<ins>般</ins>，三天两头地放<ins>。</ins>可人家放了不说放了，<ins>叫作</ins>&#x27;出虚恭&#x27;。&quot;<ins>他</ins>一字一顿，说得字正腔圆，&quot;出——虚——恭。我问他什么叫出虚恭，他说，出恭是<ins>上</ins>茅厕，虚恭<ins>么</ins>，<ins>便</ins>是<ins>白</ins>跑了一趟，只有声儿，没有货。那读书人在营里<ins>住</ins>了大半年，讲过的书<ins>我</ins>一句没记住，<ins>单单</ins>这三个字，<ins>一直</ins>记到今<ins>日</ins>。&quot;</td></tr>
+<tr><td class="a">男孩&quot;噗<del>嗤</del>&quot;一声笑了出来。<del>
+
+</del>胡僧却认认真真<del>地</del>跟着念了一遍：&quot;出，虚，恭。&quot;<del>他</del>想了一<del>想</del>，问<del>，</del>&quot;恭是什么<del>？&quot;
+
+&quot;这我哪知道</del>？&quot;段老七瞪<del>了瞪</del>眼<del>，</del>&quot;人家读书人说的，你问我？<del>反正</del>往后你们爷儿俩谁<del>要是</del>有了动静，<del>就</del>说是出了个虚恭，文文雅雅，谁也挑不出理来。&quot;</td><td class="b">男孩&quot;噗<ins>哧</ins>&quot;一声笑了出来。胡僧却<ins>不笑，</ins>认认真真跟着念了一遍：&quot;出，虚，恭。&quot;<ins>皱着眉头</ins>想了一<ins>会</ins>，问<ins>：</ins>&quot;恭<ins>，</ins>是什么？&quot;段老七瞪眼<ins>说：</ins>&quot;<ins>这我哪里知道？</ins>人家读书人说的，你<ins>倒来</ins>问我<ins>！&quot;男孩在旁说：&quot;阿爷，恭是恭敬的恭。见了长辈行礼，那就叫恭。&quot;胡僧听了，越发不明白，问：&quot;上茅厕，为什么是恭敬</ins>？<ins>&quot;男孩一呆，答不上来，转头去看段老七。段老七搔了搔头皮，说：&quot;这个……许是叫人恭恭敬敬地蹲着，不许东张西望？&quot;说到这里，自己也觉不像，将手一挥，&quot;管它呢！总而言之，</ins>往后你们爷儿俩谁有了动静，<ins>便</ins>说是出了个虚恭，文文雅雅，谁也挑不出理来。&quot;</td></tr>
+<tr><td class="a">胡僧点了点头，<del>把这三个字收进</del>了<del>心里</del>。男孩<del>已经</del>笑得<del>趴</del>在<del>了</del>桌上，肩<del>膀</del>一<del>抖</del>一<del>抖的</del>。</td><td class="b">胡僧点了点头，<ins>嘴唇微动，又默念</ins>了<ins>两遍，显是当作一桩正经学问记下了</ins>。男孩<ins>早</ins>笑得<ins>伏</ins>在桌上，肩<ins>头</ins>一<ins>耸</ins>一<ins>耸</ins>。</td></tr>
+<tr><td class="a">段老七越说越来劲：&quot;这算什么<del>。去年冬天</del>在河曲，一<del>个</del>帐<del>篷</del>里挤了二十来<del>个</del>汉子，晚饭吃的是煮豆子，到了半夜，跟擂鼓<del>似的</del>。响得最起劲的是个河东来的弩手，叫许敬，平日里最爱讲规矩<del>，</del>第二天早上大<del>家</del>笑他，他死活不认。后来大伙凑钱求伙夫别再煮豆子，他凑得最多，嘴上还是不认。&quot;</td><td class="b">段老七越说越来劲：&quot;这算<ins>得</ins>什么<ins>？还是</ins>在河曲，一<ins>顶</ins>帐<ins>子</ins>里挤了二十来<ins>条</ins>汉子，晚饭吃的是煮豆子，到了半夜，<ins>那动静</ins>跟擂鼓<ins>一般，东边才歇，西边又起</ins>。响得最起劲的是个河东来的弩手，叫许敬，平日里最爱讲规矩<ins>。</ins>第二天早上大<ins>伙</ins>笑他，他死活不认。后来大伙凑钱求伙夫别再煮豆子，<ins>数</ins>他凑得最多，嘴上<ins>可</ins>还是不认。&quot;</td></tr>
+<tr><td class="a">男孩又笑了起来，笑完才<del>想</del>起自己<del>刚</del>才的事，脸又红<del>了</del>，<del>可</del>这回红得跟<del>方才</del>不一样了。<del>
+
+</del>胡僧<del>还是</del>没<del>有</del>笑出声<del>。</del>但段老七看见，他低头<del>去</del>夹菜的时候，嘴角动了一下，过了一会<del>儿</del>，又动了一下。</td><td class="b">男孩又笑了起来，笑完才<ins>记</ins>起自己<ins>方</ins>才的事，脸<ins>上</ins>又<ins>是一</ins>红，<ins>只是</ins>这<ins>一</ins>回红得跟<ins>先前</ins>不一样了。胡僧<ins>仍</ins>没笑出声<ins>，</ins>但段老七看见，他低头夹菜的时候，嘴角动了一下，过了一会，又动了一下。</td></tr>
+<tr><td class="a">屋里重<del>新</del>暖和起来。火盆里<del>的</del>炭<del>烧得</del>正好，汤盆上冒着一层薄薄的热气。</td><td class="b">屋里重<ins>又</ins>暖和起来。火盆里炭<ins>火</ins>正好，汤盆上冒着一层薄薄的热气。</td></tr>
+<tr><td class="a">段老七又喝了几口汤，眼睛不住<del>地</del>往男孩身上<del>看</del>。这孩子<del>十岁，</del>生在长安，跟着父亲一路到了这<del>边</del>塞上的灵州，<del>长</del>得瘦瘦弱弱，肠胃也不好，说话却伶俐，礼数也周全。两个多月前那个雪天，黄河边上那一圈大车，段老七到今<del>天</del>还记得，<del>心</del>里<del>便有一句话</del>，<del>在嘴边打了好几个转</del>。</td><td class="b">段老七又喝了几口汤，眼睛不住往男孩身上<ins>瞧</ins>。这孩子生在长安，跟着父亲一路到了这塞上的灵州，<ins>生</ins>得瘦瘦弱弱，肠胃也不好，说话却伶俐，礼数也周全。两个多月前那个雪天，黄河边上那一圈大车，段老七到今<ins>日</ins>还记得<ins>清清楚楚。那一日的事</ins>，<ins>营</ins>里<ins>问他的人不少</ins>，<ins>他向来懒得讲</ins>。</td></tr>
+<tr><td class="a">他<del>终于</del>开口<del>了</del>，<del>没有</del>对胡僧说，是对着男孩说的：&quot;景净，段叔问你一句，你想不想知道，段叔是怎么认识你阿爷的？&quot;</td><td class="b"><ins>这时</ins>他<ins>却</ins>开<ins>了</ins>口，<ins>不是</ins>对胡僧说，是对着男孩说的：&quot;景净，<ins>河曲那一回，还算不得你阿爷最了得的。</ins>段叔<ins>再</ins>问你一句，你想不想知道，段叔是怎么认识你阿爷的？&quot;</td></tr>
+<tr><td>男孩眨了眨眼睛，说：&quot;我知道。那天我也在，我就在车底下。&quot;</td><td>男孩眨了眨眼睛，说：&quot;我知道。那天我也在，我就在车底下。&quot;</td></tr>
+<tr><td class="a">段老七摇了摇头，咧开嘴笑了，<del>脸上</del>那道刀疤又扯着半边脸动起来。</td><td class="b">段老七摇了摇头，咧开嘴笑了，那道刀疤又扯着半边脸动<ins>了</ins>起来。</td></tr>
+<tr><td>&quot;你趴在车底下，能看见什么？看见的是一地马腿。&quot;他说，&quot;段叔那天在坡上，看见的是你阿爷。&quot;</td><td>&quot;你趴在车底下，能看见什么？看见的是一地马腿。&quot;他说，&quot;段叔那天在坡上，看见的是你阿爷。&quot;</td></tr>
+<tr><td class="a">**版本** v0.<del>6</del>　**最后修改** 2026-12-1<del>7</del> 1<del>5</del>:4<del>5</del>（美国中部时间）　**状态** <del>修订</del>稿（<del>第四轮</del>，待作者审）</td><td class="b">**版本** v0.<ins>10</ins>　**最后修改** 2026-12-<ins>2</ins>1 1<ins>9</ins>:4<ins>8</ins>（美国中部时间）　**状态** <ins>结构调整</ins>稿（<ins>在 v0.7 改写稿基础上</ins>，待作者审）</td></tr>
+</table></body></html>
