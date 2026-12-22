@@ -63,7 +63,7 @@ a:hover{text-decoration:underline}
 .vols a:hover img{transform:translateY(-4px)}
 .toc{margin-top:60px}
 .toc-head{text-align:center;letter-spacing:1em;font-weight:600;font-size:26px;margin-bottom:30px}
-.toc-part{font-family:var(--brush);font-weight:400;font-size:30px;letter-spacing:.3em;text-align:center;margin:48px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.toc-part{font-family:var(--brush);font-weight:400;font-size:45px;letter-spacing:.3em;text-align:center;margin:56px 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
 .toc-vol{margin:0 0 22px}
 .toc-vol h3{font-size:26px;font-weight:600;letter-spacing:.2em;margin:0 0 10px;color:var(--ink2)}
 .toc ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 24px}
@@ -99,6 +99,7 @@ a:hover{text-decoration:underline}
   .toc-extra{grid-template-columns:1fr;gap:0}
   .toc-extra .toc-tail ol{grid-template-columns:1fr}
   .toc-app ol{columns:1}
+  .toc-part{font-size:34px;letter-spacing:.2em}
   .toc-vol h3{font-size:22px}
   .toc li a{font-size:21px}
   .toc-app li a{font-size:16px}
