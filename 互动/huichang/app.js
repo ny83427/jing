@@ -4,14 +4,14 @@ const resolve=a=>a.map(v=>typeof v==='string'?P[v]:v);
 const routes={common:resolve(['changan',[108.4,34.7],'binzhou','jingzhou','yuanzhou','huizhou','liangzhou','ganzhou',[98.5,39.75],[96,40.3],'shazhou','yumen',[94.6,41.6],'yizhou','xizhou']),west:resolve(['xizhou','yanqi','qiuci',[80.1,41.2],'shule','shitou',[74,37],[72,36.7],[70,36.8],'fuhe','mulu','nishapur',[52.5,35.6],[48.3,34.4],'baghdad','samarra']),north:resolve(['xizhou',[89.2,43.6],[88.8,44.2],'steppe'])};
 const colors={common:'#ee876b',west:'#e3bc73',north:'#8ac9d4'};
 const stages=[
-{title:'出开远门',sub:'长安 · 泾州',when:'845年十月—腊月',desc:'会昌禁教后，一行人以外国僧人的身份被“送还本处”。离开长安，在泾州过冬。',chapter:76,center:[107.5,35],zoom:7,pitch:48,bearing:-24,route:'common',range:[0,3]},
-{title:'冰渡黄河，进入河西',sub:'会州 · 凉州 · 甘州',when:'846年 · 西行',desc:'在会州冰渡黄河，随后沿祁连山北侧西行。凉州停留三个月，甘州传来武宗去世的消息。',chapter:78,center:[101.5,38.1],zoom:6,pitch:58,bearing:8,route:'common',range:[3,8]},
-{title:'经卷留在沙州',sub:'沙州 · 莫高窟',when:'846—847年 · 等待',desc:'沙州一住一年有余。约瑟在此去世；景福把一份唐文经卷寄存在佛寺。人继续往西，经卷留了下来。',chapter:78,center:[94.78,40.09],zoom:9,pitch:53,bearing:-22,route:'common',range:[8,10]},
-{title:'穿过莫贺延碛',sub:'唐玉门关 · 伊州',when:'848年 · 出关',desc:'从沙州折回瓜州一带，经唐玉门关进入沙碛，再至伊州。关址沿用原地图的约略位置，非汉玉门关遗址。',chapter:79,center:[94.7,41.7],zoom:6.6,pitch:55,bearing:-20,route:'common',range:[10,14]},
-{title:'西州分路',sub:'一条长路，两个去向',when:'848年 · 西州',desc:'在西州的寺门口，灵宝、萨朗、以利亚继续向西；景福、阿依和柳儿随商队往北。此后，两条路各自延伸。',chapter:80,center:[89.53,42.85],zoom:7.2,pitch:60,bearing:-20,route:'common',range:[13,14]},
-{title:'景福：过天山，入草原',sub:'天山北草原 · 方位示意',when:'848—849年 · 北行',desc:'景福随回鹘商队越过天山，走向北面的草原。小说没有确定山口与落脚点，蓝色虚线只表示大致方向。',chapter:85,center:[88.7,44.1],zoom:6.7,pitch:65,bearing:-25,route:'north',range:[0,3]},
-{title:'灵宝：翻葱岭，回缚喝',sub:'龟兹 · 疏勒 · 石头城 · 缚喝',when:'848—849年 · 西行',desc:'沿天山南麓走到疏勒，再翻越葱岭。何四娘在石头城病逝；灵宝继续赶路，回到祖父米利斯的缚喝。',chapter:81,center:[74.8,38.3],zoom:5.7,pitch:61,bearing:-12,route:'west',range:[0,9]},
-{title:'灵宝：再向西，赴本部',sub:'木鹿 · 尼沙普尔 · 巴格达',when:'850年 · 赴本部',desc:'牧首回书相召。灵宝经过木鹿与呼罗珊，前往巴格达，随后到萨迈拉。此样板在本部止步，返程暂不展开。',chapter:83,center:[55.5,35.8],zoom:4.5,pitch:48,bearing:-6,route:'west',range:[9,15]}
+{title:'出开远门',sub:'长安 · 泾州',when:'845年十月—腊月',desc:'会昌禁教后，一行人以外国僧人的身份被“送还本处”。离开长安，在泾州过冬。',chapter:79,center:[107.5,35],zoom:7,pitch:48,bearing:-24,route:'common',range:[0,3]},
+{title:'冰渡黄河，进入河西',sub:'会州 · 凉州 · 甘州',when:'846年 · 西行',desc:'在会州冰渡黄河，随后沿祁连山北侧西行。凉州停留三个月，甘州传来武宗去世的消息。',chapter:82,center:[101.5,38.1],zoom:6,pitch:58,bearing:8,route:'common',range:[3,8]},
+{title:'经卷留在沙州',sub:'沙州 · 莫高窟',when:'846—847年 · 等待',desc:'沙州一住一年有余。约瑟在此去世；景福把一份唐文经卷寄存在佛寺。人继续往西，经卷留了下来。',chapter:82,center:[94.78,40.09],zoom:9,pitch:53,bearing:-22,route:'common',range:[8,10]},
+{title:'穿过莫贺延碛',sub:'唐玉门关 · 伊州',when:'848年 · 出关',desc:'从沙州折回瓜州一带，经唐玉门关进入沙碛，再至伊州。关址沿用原地图的约略位置，非汉玉门关遗址。',chapter:83,center:[94.7,41.7],zoom:6.6,pitch:55,bearing:-20,route:'common',range:[10,14]},
+{title:'西州分路',sub:'一条长路，两个去向',when:'848年 · 西州',desc:'在西州的寺门口，灵宝、萨朗、以利亚继续向西；景福、阿依和柳儿随商队往北。此后，两条路各自延伸。',chapter:84,center:[89.53,42.85],zoom:7.2,pitch:60,bearing:-20,route:'common',range:[13,14]},
+{title:'景福：过天山，入草原',sub:'天山北草原 · 方位示意',when:'848—849年 · 北行',desc:'景福随回鹘商队越过天山，走向北面的草原。小说没有确定山口与落脚点，蓝色虚线只表示大致方向。',chapter:89,center:[88.7,44.1],zoom:6.7,pitch:65,bearing:-25,route:'north',range:[0,3]},
+{title:'灵宝：翻葱岭，回缚喝',sub:'龟兹 · 疏勒 · 石头城 · 缚喝',when:'848—849年 · 西行',desc:'沿天山南麓走到疏勒，再翻越葱岭。何四娘在石头城病逝；灵宝继续赶路，回到祖父米利斯的缚喝。',chapter:85,center:[74.8,38.3],zoom:5.7,pitch:61,bearing:-12,route:'west',range:[0,9]},
+{title:'灵宝：再向西，赴本部',sub:'木鹿 · 尼沙普尔 · 巴格达',when:'850年 · 赴本部',desc:'牧首回书相召。灵宝经过木鹿与呼罗珊，前往巴格达，随后到萨迈拉。此样板在本部止步，返程暂不展开。',chapter:87,center:[55.5,35.8],zoom:4.5,pitch:48,bearing:-6,route:'west',range:[9,15]}
 ];
 const labels=[['长安','changan'],['泾州','jingzhou'],['会州','huizhou'],['凉州','liangzhou'],['甘州','ganzhou'],['沙州','shazhou'],['玉门关（唐·约）','yumen'],['伊州','yizhou'],['西州','xizhou'],['焉耆','yanqi'],['龟兹','qiuci'],['疏勒','shule'],['石头城','shitou'],['缚喝','fuhe'],['木鹿','mulu'],['尼沙普尔','nishapur'],['巴格达','baghdad'],['萨迈拉','samarra'],['天山北草原（示意）','steppe']];
 const terrainLabels=[['祁 连 山',[99,37.6]],['天 山',[84,43]],['葱 岭',[73.8,38.8]],['塔克拉玛干',[82.5,39]],['莫贺延碛',[94.5,41.6]],['兴都库什',[70.6,35.4]]];
