@@ -116,12 +116,19 @@ def main():
         num = f.name[:3]
         d["slug"] = f"{num}.html"
         d["num"] = num
-        if num == "000":
-            d["group_part"], d["group_vol"] = None, None
-        elif "尾声" in f.name or num >= "089":
-            d["group_part"], d["group_vol"] = None, None
+        # 按文件名分类，不写死文件号：章（三位序号-卷-章-回目）、附录、尾声与后记、序章
+        if re.match(r"\d{3}-卷\d\d-章\d\d-", f.name):
+            d["kind"] = "chapter"
+        elif "附录" in f.name:
+            d["kind"] = "app"
+        elif num == "000":
+            d["kind"] = "pre"
         else:
+            d["kind"] = "tail"
+        if d["kind"] == "chapter":
             d["group_part"], d["group_vol"] = cur_part, cur_vol
+        else:
+            d["group_part"], d["group_vol"] = None, None
         chapters.append(d)
 
     if OUT.exists():
@@ -159,8 +166,17 @@ def main():
 
     md = markdown.Markdown(extensions=["extra"])
     total = sum(c["chars"] for c in chapters)
-    n_app = sum(1 for c in chapters if ("089" <= c["num"] <= "098" or c["num"] >= "100"))
-    app_cn = "零一二三四五六七八九十"[n_app] if n_app <= 10 else "十" + "零一二三四五六七八九"[n_app - 10]
+    def cn_num(n):
+        d = "零一二三四五六七八九"
+        if n < 10:
+            return d[n]
+        if n < 20:
+            return "十" + (d[n % 10] if n % 10 else "")
+        return d[n // 10] + "十" + (d[n % 10] if n % 10 else "")
+
+    n_app = sum(1 for c in chapters if c["kind"] == "app")
+    app_cn = cn_num(n_app)
+    ch_cn = cn_num(sum(1 for c in chapters if c["kind"] == "chapter"))
 
     # 章节页
     for i, c in enumerate(chapters):
@@ -270,7 +286,7 @@ def main():
                 open_vol = True
             last_vol = c["group_vol"]
         if not c["group_vol"] and c["num"] != "000":
-            (apps if ("089" <= c["num"] <= "098" or c["num"] >= "100") else tails).append(c)
+            (apps if c["kind"] == "app" else tails).append(c)
             continue
         li = f'<li><a href="{c["slug"]}">{html.escape(c["title"])}</a><span class="n">{c["chars"]:,}</span></li>'
         if open_vol:
@@ -308,7 +324,7 @@ def main():
       <p class="by">老铁　CLAUDE　著</p>
       <p class="blurb">大明天启三年，西安城外挖出一块唐碑。碑底下垫着一层沙，碑面上盖着两层烂透的毡子，碑座上砸缺的一角，又被人严丝合缝地嵌了回去：它不是倒下的，是有人一点一点放进土里的。碑上刻得下一千七百多个字，刻不下字背后的人：一个替郭子仪看路的胡僧，一个翻经立碑的儿子，一个亲手把碑埋进土里的徒孙。</p>
       <p class="blurb">天主教神父读了碑文，认定碑上的人是自己的弟兄。他们不知道，这些人属于一个早在五世纪就与罗马分途、此后又走了一千多年的教会，在西方，这个教会一直背着“聂斯托利派”的异端之名。</p>
-      <p class="stat">三部　十二卷　八十六章　另有序章、尾声、后记、附录{app_cn}篇　·　约 {total/10000:.1f} 万字</p>
+      <p class="stat">三部　十二卷　{ch_cn}章　另有序章、尾声、后记、附录{app_cn}篇　·　约 {total/10000:.1f} 万字</p>
       <p class="cta"><a href="000.html" class="btn">从序章读起</a><a href="#" class="btn ghost" id="resume" hidden>继续上次阅读</a></p>
     </div>
   </section>

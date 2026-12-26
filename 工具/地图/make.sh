@@ -14,7 +14,7 @@ node chap.js            # 从正文检索各地名出现的章节
 node build_svgs.js      # 图一至图六、图八
 node city.js            # 图七 长安城
 node build_page.js "$ROOT/地图/景_地图集.html"   # 交互版地图集
-node gen_md.js "$HERE/out/附录12-草稿.md"        # 附录正文草稿（不覆盖 正文/101，需要时手工比对）
+node gen_md.js "$HERE/out/附录12-草稿.md"        # 附录正文草稿（不覆盖 正文/103，需要时手工比对）
 
 # 嵌入样式，写成独立 SVG，放进 图片/（网站正文用）
 python3 - "$HERE" "$ROOT" <<'PY'
