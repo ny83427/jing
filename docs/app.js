@@ -2,10 +2,15 @@
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   var root=document.documentElement;
+  function darkLabel(){
+    var d=document.body.classList.contains('dark');
+    document.querySelectorAll('[data-act=dark]').forEach(function(b){b.textContent=d?'日间':'夜间'});
+  }
+  darkLabel();
   document.querySelectorAll('[data-act]').forEach(function(b){
     b.addEventListener('click',function(){
       var a=b.getAttribute('data-act');
-      if(a==='dark'){var d=document.body.classList.toggle('dark');set('jing-dark',d?'1':'0');return}
+      if(a==='dark'){var d=document.body.classList.toggle('dark');set('jing-dark',d?'1':'0');darkLabel();return}
       var cur=parseInt(getComputedStyle(root).getPropertyValue('--fs'))||19;
       cur=Math.max(14,Math.min(28,cur+(a==='bigger'?1:-1)));
       root.style.setProperty('--fs',cur+'px');set('jing-fs',cur);

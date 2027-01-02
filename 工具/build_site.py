@@ -76,6 +76,13 @@ def parse(path):
 
 
 import hashlib
+# 楷体（霞鹜文楷）：标题与引文用。按字分片的网络字体，只下载页面用到的字；不阻塞页面显示。
+KAI_CDN = "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/"
+KAI_LINKS = "\n".join(
+    f'<link rel="stylesheet" href="{KAI_CDN}{name}" media="print" onload="this.media=\'all\'">'
+    f'<noscript><link rel="stylesheet" href="{KAI_CDN}{name}"></noscript>'
+    for name in ("lxgwwenkai-regular.css", "lxgwwenkai-bold.css")
+)
 ASSET_V = hashlib.md5((Path(__file__).parent / "site" / "style.css").read_bytes() + (Path(__file__).parent / "site" / "app.js").read_bytes()).hexdigest()[:8]
 
 
@@ -85,11 +92,13 @@ def page(title, content, extra_head="", body_class=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3ecdc">
+<meta name="theme-color" content="#e8eee5">
 <title>{html.escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+{KAI_LINKS}
 <link rel="stylesheet" href="style.css?v={ASSET_V}">
 <link rel="icon" href="img/icon.png">
 {extra_head}
@@ -192,17 +201,28 @@ def main():
         body_html = body_html.replace('src="../图片/', 'src="img/fig/')
         body_html = body_html.replace('href="../互动/', 'href="interactive/')
         body_html = nianbiao(body_html)
+        # 普通表格外包一层：比正文栏宽时居中外扩，再宽就在框内横向滑动，不把整页撑宽
+        body_html = re.sub(r"<table>.*?</table>", lambda m: '<div class="tbl">' + m.group(0) + "</div>", body_html, flags=re.S)
         body_html = re.sub(r'<p><img alt="([^"]*)" src="([^"]+)" ?/?></p>',
                            r'<figure class="fig"><a href="\2" target="_blank"><img src="\2" alt="\1" loading="lazy"></a><figcaption>\1</figcaption></figure>',
                            body_html)
         prev_c = chapters[i - 1] if i > 0 else None
         next_c = chapters[i + 1] if i + 1 < len(chapters) else None
-        crumbs = " · ".join(x for x in (c["group_part"], c["group_vol"]) if x)
-        nav = '<nav class="pn">'
-        nav += f'<a href="{prev_c["slug"]}" rel="prev">← {html.escape(prev_c["title"])}</a>' if prev_c else "<span></span>"
-        nav += '<a href="index.html#toc" class="up">目录</a>'
-        nav += f'<a href="{next_c["slug"]}" rel="next">{html.escape(next_c["title"])} →</a>' if next_c else "<span></span>"
-        nav += "</nav>"
+        crumbs = "　".join(x for x in (c["group_part"], c["group_vol"]) if x)
+        def pn(t, rel, word):
+            if not t:
+                return "<span></span>"
+            lab = word + ("章" if t["kind"] == "chapter" else "篇")
+            return f'<a href="{t["slug"]}" rel="{rel}"><small>{lab}</small><span>{html.escape(t["title"])}</span></a>'
+        nav = '<nav class="pn">' + pn(prev_c, "prev", "上一") + '<a href="index.html#toc" class="up">目录</a>' + pn(next_c, "next", "下一") + "</nav>"
+        # 卷名：每卷第一章是正文里的卷题（朗读会念）；其余各章只在章名上方提一行（不念）
+        if c["vol"]:
+            vol_head = f'<div class="vol-title">{html.escape(c["vol"])}</div>'
+        elif c["group_vol"]:
+            vol_head = f'<div class="vol-run">{html.escape(c["group_vol"])}</div>'
+        else:
+            vol_head = ""
+        h1_cls = ' class="long"' if len(c["title"]) > 12 else ""
         head_part = ""
         if c["part"]:
             head_part = f'<div class="part-title">{html.escape(c["part"])}</div>'
@@ -210,12 +230,12 @@ def main():
 <header class="bar">
   <a href="index.html" class="brand">景</a>
   <span class="crumb">{html.escape(crumbs)}</span>
-  <span class="tools"><button id="tts-btn" title="朗读本章" hidden>▶ 朗读</button><button data-act="smaller" title="字号减小">A−</button><button data-act="bigger" title="字号加大">A＋</button><button data-act="dark" title="日间/夜间">◐</button></span>
+  <span class="tools"><button id="tts-btn" title="朗读本章" hidden>▶ 朗读</button><button data-act="smaller" title="字号减小">A−</button><button data-act="bigger" title="字号加大">A＋</button><button data-act="dark" title="日间/夜间">夜间</button></span>
 </header>
 <main class="reader" data-slug="{c['slug']}" data-title="{html.escape(c['title'])}">
   {head_part}
-  {f'<div class="vol-title">{html.escape(c["vol"])}</div>' if c['vol'] else ''}
-  <h1>{html.escape(c['title'])}</h1>
+  {vol_head}
+  <h1{h1_cls}>{html.escape(c['title'])}</h1>
   <article>
 {body_html}
   </article>
@@ -269,7 +289,11 @@ def main():
     part_vols = {"第一部": "Vol1", "第二部": "Vol2", "第三部": "Vol3"}
     open_vol = False
     apps, tails = [], []
+    pre_html = ""
     for c in chapters:
+        if c["kind"] == "pre":
+            pre_html = f'<p class="toc-pre"><a href="{c["slug"]}">{html.escape(c["title"])}</a><span class="n">{c["chars"]:,}</span></p>'
+            continue
         if c["group_part"] != last_part and c["group_part"]:
             if open_vol:
                 toc.append("</ol></section>")
@@ -296,7 +320,7 @@ def main():
     if open_vol:
         toc.append("</ol></section>")
     if tails or apps:
-        toc.append('<div class="toc-gap"></div><div class="toc-extra">')
+        toc.append('<div class="toc-gap"></div>')
         if tails:
             toc.append('<section class="toc-vol toc-tail"><h3>尾声　后记</h3><ol>')
             for c in tails:
@@ -308,25 +332,24 @@ def main():
                 lab, _, rest = c["title"].partition("　")
                 toc.append(f'<li><a href="{c["slug"]}"><b>{html.escape(lab)}</b><span class="t">{html.escape(rest or lab)}</span></a><span class="n">{c["chars"]:,}</span></li>')
             toc.append("</ol></section>")
-        toc.append("</div>")
 
     index = f"""
 <header class="bar">
   <a href="index.html" class="brand">景</a>
   <span class="crumb">长篇小说　第一稿</span>
-  <span class="tools"><a href="atlas.html">地图</a><a href="gallery.html">封面</a><button data-act="dark" title="日间/夜间">◐</button></span>
+  <span class="tools"><a href="#toc">目录</a><a href="atlas.html">地图</a><a href="gallery.html">封面</a><button data-act="dark" title="日间/夜间">夜间</button></span>
 </header>
 <main class="home">
   <section class="hero">
-    <img src="img/Main.jpg" alt="《景》封面" class="cover-main">
     <div class="hero-text">
       <h1 class="big">景</h1>
       <p class="by">老铁　CLAUDE　著</p>
       <p class="blurb">大明天启三年，西安城外挖出一块唐碑。碑底下垫着一层沙，碑面上盖着两层烂透的毡子，碑座上砸缺的一角，又被人严丝合缝地嵌了回去：它不是倒下的，是有人一点一点放进土里的。碑上刻得下一千七百多个字，刻不下字背后的人：一个替郭子仪看路的胡僧，一个翻经立碑的儿子，一个亲手把碑埋进土里的徒孙。</p>
       <p class="blurb">天主教神父读了碑文，认定碑上的人是自己的弟兄。他们不知道，这些人属于一个早在五世纪就与罗马分途、此后又走了一千多年的教会，在西方，这个教会一直背着“聂斯托利派”的异端之名。</p>
-      <p class="stat">三部　十二卷　{ch_cn}章　另有序章、尾声、后记、附录{app_cn}篇　·　约 {total/10000:.1f} 万字</p>
+      <p class="stat">三部　十二卷　{ch_cn}章，另有序章、尾声、后记和附录{app_cn}篇，约 {total/10000:.1f} 万字</p>
       <p class="cta"><a href="000.html" class="btn">从序章读起</a><a href="#" class="btn ghost" id="resume" hidden>继续上次阅读</a></p>
     </div>
+    <img src="img/Main.jpg" alt="《景》封面：落日、驼队与墨书的景字" class="cover-main">
   </section>
   <section class="trailer">
     <video src="trailer.mp4" poster="img/Mockup.jpg" controls preload="none" playsinline></video>
@@ -338,7 +361,7 @@ def main():
     <a href="#p3"><img src="img/Vol3.jpg" alt="第三部"><span>第三部　净风王</span></a>
   </section>
   <section class="toc" id="toc">
-    <h2 class="toc-head">目　录</h2>
+    <div class="toc-top"><h2 class="toc-head">目录</h2>{pre_html}</div>
     {''.join(toc)}
   </section>
   <section class="mock">
@@ -362,7 +385,7 @@ def main():
 <header class="bar">
   <a href="index.html" class="brand">景</a>
   <span class="crumb">封面与封底</span>
-  <span class="tools"><a href="index.html#toc">目录</a><button data-act="dark" title="日间/夜间">◐</button></span>
+  <span class="tools"><a href="index.html#toc">目录</a><button data-act="dark" title="日间/夜间">夜间</button></span>
 </header>
 <main class="gallery">{g}</main>
 """
